@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "clubName": "皇家马德里",
+    "clubNameEn": "Real Madrid CF",
+    "season": "2026/27 赛季",
+    "coach": "何塞·穆里尼奥 (José Mourinho)",
+    "updatedAt": "2026-12-24 22:35 (北京时间)",
+    "postMatchTag": "2026 年度收官战 · 客场完胜零封",
+    "shareSummary": "⚽ 皇马最新战报：拉科鲁尼亚 0-3 皇家马德里！姆巴佩2球1助独造3球、贝林厄姆远射锁定胜局、居莱尔抢断助攻、库尔图瓦7次神扑零封！点开看《小洲侃球》解说集锦、全场球员评分与最新积分榜"
+  },
+  "lastMatch": {
+    "matchId": "2026-12-21-laliga-md18-dep-rma",
+    "matchEndDateBeijing": "2026-12-21",
+    "competition": "西甲联赛 · 第18轮",
+    "competitionBadge": "LaLiga MD18",
+    "dateBeijing": "2026年12月21日 04:00 (北京时间)",
+    "venue": "里亚索球场 (Estadio ABANCA-Riazor · 客场)",
+    "statusText": "全场结束 · 客场零封大胜",
+    "isRealMadridHome": false,
+    "homeTeam": {
+      "name": "拉科鲁尼亚",
+      "nameEn": "RC Deportivo",
+      "shortName": "DEP",
+      "score": 0,
+      "halfTimeScore": 0,
+      "formation": "4-4-2",
+      "coach": "安东尼奥·希达尔戈"
+    },
+    "awayTeam": {
+      "name": "皇家马德里",
+      "nameEn": "Real Madrid",
+      "shortName": "RMA",
+      "score": 3,
+      "halfTimeScore": 1,
+      "formation": "4-2-3-1",
+      "coach": "何塞·穆里尼奥"
+    },
+    "headline": "姆巴佩2球1助独造3球！库尔图瓦7扑救封神，皇马3-0完胜完美收官2026",
+    "tacticalTakeaway": "上半场拉科鲁尼亚主场高压凶猛，库尔图瓦高接抵挡化解多次近距离必进球；第20分钟迪奥曼德左路犀利突破造手球点球，姆巴佩稳稳罚中打破僵局。中场休息穆里尼奥果断换上B席稳住控球节奏；下半场居莱尔前场机敏断球横传助攻姆巴佩梅开二度，随后姆巴佩回做助攻贝林厄姆禁区弧顶贴地斩锁定3-0胜局。皇马12月各项赛事5胜1平狂轰20球不败收官！",
+    "mvp": {
+      "name": "基利安·姆巴佩",
+      "number": 10,
+      "rating": 9.0,
+      "photo": "assets/images/mbappe.jpg",
+      "summary": "生日周火力全开！2粒进球 + 1次助攻直接参与全部3球，本赛季各项赛事24场已狂轰25球。"
+    },
+    "goals": [
+      {
+        "minute": "20'",
+        "team": "RMA",
+        "scoreAfter": "0 - 1",
+        "scorer": "姆巴佩",
+        "type": "点球破门",
+        "assist": "扬·迪奥曼德（左路突破传中造梅利亚手球）",
+        "highlight": "迪奥曼德边路强突制造禁区手球，姆巴佩主罚爆射入网先拔头筹"
+      },
+      {
+        "minute": "65'",
+        "team": "RMA",
+        "scoreAfter": "0 - 2",
+        "scorer": "姆巴佩",
+        "type": "运动战推射",
+        "assist": "居莱尔（前场高压抢断无私横传）",
+        "highlight": "居莱尔敏锐截获索里亚诺后场失误，顺势斜塞助姆巴佩轻松推射梅开二度（居莱尔西甲第9助）"
+      },
+      {
+        "minute": "78'",
+        "team": "RMA",
+        "scoreAfter": "0 - 3",
+        "scorer": "贝林厄姆",
+        "type": "禁区前沿贴地斩",
+        "assist": "姆巴佩（回撤接应分球助攻）",
+        "highlight": "姆巴佩禁区前沿横敲做球，贝林厄姆转身摆脱防守低射死角一锤定音"
+      }
+    ],
+    "keyMoments": [
+      { "minute": "11'", "icon": "🧤", "text": "拉科前锋恩松戈禁区内近距离劲射，库尔图瓦神反应单掌托出底线" },
+      { "minute": "20'", "icon": "⚽", "text": "0-1！迪奥曼德造点，姆巴佩冷静主罚命中打破场上僵局" },
+      { "minute": "37'", "icon": "🧤", "text": "索里亚诺弧顶冷射直奔死角，库尔图瓦飞身侧扑再次救险" },
+      { "minute": "46'", "icon": "🔄", "text": "穆里尼奥中场果断变阵：贝尔纳多·席尔瓦换下卡马文加，彻底掌控中场节奏" },
+      { "minute": "65'", "icon": "⚽", "text": "0-2！居莱尔前场反抢断球送妙传，姆巴佩推射完成梅开二度" },
+      { "minute": "78'", "icon": "⚽", "text": "0-3！姆巴佩投桃报李送助攻，贝林厄姆转身低射死角杀死比赛" },
+      { "minute": "80'", "icon": "🔄", "text": "维尼修斯替补换下功臣居莱尔，保持边路反击威慑" }
+    ],
+    "photos": [
+      {
+        "src": "assets/images/mbappe.jpg",
+        "tag": "全场最佳 · 9.0分",
+        "title": "姆巴佩梅开二度 + 助攻贝林厄姆",
+        "caption": "第20分钟点射破门、第65分钟接居莱尔横传推射得手、第78分钟助攻贝林厄姆，独造三球主宰里亚索夜空。"
+      },
+      {
+        "src": "assets/images/bellingham.jpg",
+        "tag": "锁定胜局 · 8.3分",
+        "title": "贝林厄姆第78分钟贴地斩破门",
+        "caption": "攻防两端无处不在，禁区前沿转身低射直窜死角，将比分定格在 3-0。"
+      },
+      {
+        "src": "assets/images/courtois.jpg",
+        "tag": "叹息之墙 · 8.7分",
+        "title": "库尔图瓦全场7次关键扑救零封",
+        "caption": "上半场顶住主队疯狂反扑，高接抵挡力保城门不失，助皇马延续西甲最少丢球纪录（18轮仅失14球）。"
+      },
+      {
+        "src": "assets/images/guler.jpg",
+        "tag": "中场魔术师 · 8.6分",
+        "title": "居莱尔收获个人赛季西甲第9次助攻",
+        "caption": "前腰位置灵气十足，下半场高压逼抢直接断球助攻姆巴佩扩大比分，入围西甲12月最佳球员候选。"
+      },
+      {
+        "src": "assets/images/riazor.jpg",
+        "tag": "客场征途 · 里亚索球场",
+        "title": "里亚索球场全身而退，12月5胜1平收官",
+        "caption": "皇马在拉科鲁尼亚魔鬼主场干净利落带走3分，带着43分进入圣诞冬歇期。"
+      }
+    ],
+    "highlights": [
+      {
+        "id": "xiaozhou",
+        "creator": "小洲侃球",
+        "isPrimary": true,
+        "badge": "主推首选 · 必看解说",
+        "styleTag": "激情复盘 · 皇马死忠视角 · 重点突出",
+        "title": "《小洲侃球》赛后激情解说：皇马 3-0 拉科鲁尼亚！姆总独造三球，裤袜7扑封神！",
+        "desc": "重点拆解姆巴佩生日周爆发状态、居莱尔前腰化学反应，以及穆里尼奥中场换上B席的胜负手调整。",
+        "searchKeyword": "小洲侃球 皇马 拉科鲁尼亚",
+        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%B0%8F%E6%B4%B2%E4%BE%83%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
+        "douyinUserUrl": "https://www.douyin.com/search/%E5%B0%8F%E6%B4%B2%E4%BE%83%E7%90%83?type=user",
+        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E6%B4%B2%E4%BE%83%E7%90%83%20%E7%9A%87%E9%A9%AC"
+      },
+      {
+        "id": "tianlan",
+        "creator": "天蓝足球",
+        "isPrimary": false,
+        "badge": "百万粉热门",
+        "styleTag": "高燃集锦 · 球星焦点特写",
+        "title": "《天蓝足球》高燃集锦 & 热点点评：皇马客场三球完胜，12月狂轰20球谁能挡？",
+        "desc": "节奏紧凑的高燃进球集锦与赛后热点话题盘点，适合3分钟快速回顾全场精华。",
+        "searchKeyword": "天蓝足球 皇马 拉科鲁尼亚",
+        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
+        "douyinUserUrl": "https://www.douyin.com/search/%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83?type=user",
+        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC"
+      },
+      {
+        "id": "yinghe",
+        "creator": "硬核足球",
+        "isPrimary": false,
+        "badge": "战术干货",
+        "styleTag": "阵型推演 · 攻防转换深度剖析",
+        "title": "《硬核足球》战术复盘：4-2-3-1左路迪奥曼德爆破 + 居莱尔高位逼抢的价值",
+        "desc": "从阵型站位与攻防数据切入，解析皇马如何在客场顶住前35分钟高压并完成高效反杀。",
+        "searchKeyword": "硬核足球 皇马 拉科鲁尼亚",
+        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
+        "douyinUserUrl": "https://www.douyin.com/search/%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83?type=user",
+        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC"
+      }
+    ],
+    "officialLinks": [
+      {
+        "label": "抖音 · 西甲官方本场全场集锦",
+        "tag": "官方高清",
+        "url": "https://www.douyin.com/search/%E8%A5%BF%E7%94%B2%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A%200-3%20%E7%9A%87%E9%A9%AC%20%E9%9B%86%E9%94%A6?type=video"
+      },
+      {
+        "label": "小红书 · 皇马3-0拉科图文战报与神图",
+        "tag": "赛后神图",
+        "url": "https://www.xiaohongshu.com/search_result?keyword=%E7%9A%87%E9%A9%AC%203-0%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A"
+      },
+      {
+        "label": "皇马官网 · 官方赛后战报与采访",
+        "tag": "RealMadrid.com",
+        "url": "https://www.realmadrid.com/zh-CN/football/games/la-liga"
+      },
+      {
+        "label": "哔哩哔哩 · 全场录像回放与集锦切片",
+        "tag": "B站长视频",
+        "url": "https://search.bilibili.com/all?keyword=%E7%9A%87%E9%A9%AC%203-0%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A"
+      }
+    ],
+    "stats": [
+      { "label": "控球率", "home": 44, "away": 56, "homeText": "44%", "awayText": "56%" },
+      { "label": "射门次数", "home": 14, "away": 14, "homeText": "14", "awayText": "14" },
+      { "label": "射正球门", "home": 7, "away": 6, "homeText": "7", "awayText": "6 (进3球)" },
+      { "label": "绝佳得分机会", "home": 0, "away": 5, "homeText": "0", "awayText": "5" },
+      { "label": "门将扑救", "home": 3, "away": 7, "homeText": "3", "awayText": "7 (库尔图瓦)" },
+      { "label": "传球总数", "home": 472, "away": 607, "homeText": "472", "awayText": "607" },
+      { "label": "传球成功率", "home": 90, "away": 91, "homeText": "90%", "awayText": "91%" },
+      { "label": "角球", "home": 4, "away": 6, "homeText": "4", "awayText": "6" },
+      { "label": "犯规 / 黄牌", "home": 17, "away": 10, "homeText": "17 (3黄)", "awayText": "10 (2黄)" }
+    ],
+    "lineup": {
+      "formation": "4-2-3-1",
+      "starters": [
+        { "number": 1, "name": "库尔图瓦", "pos": "GK", "row": 5, "col": 3, "rating": 8.7, "badges": ["🧤 7扑救", "零封"], "note": "上半场连续封出对手必进球，防线定海神针" },
+        { "number": 8, "name": "巴尔韦德", "pos": "RB", "row": 4, "col": 5, "rating": 7.6, "badges": ["铁肺覆盖"], "note": "右路上下往返支援到位，攻守均衡" },
+        { "number": 16, "name": "科纳特", "pos": "RCB", "row": 4, "col": 4, "rating": 7.5, "badges": ["高空统治"], "note": "正面争顶与对抗稳健，多次解围传中" },
+        { "number": 22, "name": "吕迪格", "pos": "LCB", "row": 4, "col": 2, "rating": 7.7, "badges": ["防线领袖"], "note": "关键封堵奥巴梅扬射门，统领后防线" },
+        { "number": 17, "name": "库库雷利亚", "pos": "LB", "row": 4, "col": 1, "rating": 7.4, "badges": ["稳固协防"], "note": "左路防守缠斗积极，保障迪奥曼德前插" },
+        { "number": 14, "name": "楚阿梅尼", "pos": "RDM", "row": 3, "col": 4, "rating": 7.5, "badges": ["中场屏障"], "note": "出球稳健，保护禁区弧顶二点球" },
+        { "number": 6, "name": "卡马文加", "pos": "LDM", "row": 3, "col": 2, "rating": 7.1, "badges": ["45' 下"], "note": "上半场对抗消耗较大，半场战术调整换下" },
+        { "number": 15, "name": "居莱尔", "pos": "RAM", "row": 2, "col": 5, "rating": 8.6, "badges": ["🅰️ 助攻", "80' 下"], "note": "反抢断球助攻姆巴佩，收获西甲第9次助攻" },
+        { "number": 5, "name": "贝林厄姆", "pos": "CAM", "row": 2, "col": 3, "rating": 8.3, "badges": ["⚽ 进球", "87' 下"], "note": "第78分钟禁区弧顶转身低射死角锁定3-0" },
+        { "number": 25, "name": "扬·迪奥曼德", "pos": "LAM", "row": 2, "col": 1, "rating": 8.1, "badges": ["⚡ 造点", "87' 下"], "note": "左路极具侵略性突破造点，多次成功过人" },
+        { "number": 10, "name": "姆巴佩", "pos": "ST", "row": 1, "col": 3, "rating": 9.0, "badges": ["⭐ MVP", "⚽⚽🅰️", "87' 下"], "note": "2球1助攻独造3球，赛季24场狂轰25球" }
+      ],
+      "substitutes": [
+        { "number": 20, "name": "贝尔纳多·席尔瓦", "inMinute": "46'", "replaced": "卡马文加", "rating": 7.5, "note": "登场后盘活中场控球，彻底压制拉科反扑势头" },
+        { "number": 7, "name": "维尼修斯", "inMinute": "80'", "replaced": "居莱尔", "rating": 7.0, "note": "末段替补找状态，左路牵制对手防线" },
+        { "number": 12, "name": "阿诺德", "inMinute": "87'", "replaced": "贝林厄姆", "rating": null, "note": "常规时间尾声轮换登场" },
+        { "number": 9, "name": "恩德里克", "inMinute": "87'", "replaced": "姆巴佩", "rating": null, "note": "尾声替补感受比赛节奏" },
+        { "number": 24, "name": "邓弗里斯", "inMinute": "87'", "replaced": "扬·迪奥曼德", "rating": null, "note": "加固边路防守至终场哨响" }
+      ]
+    }
+  },
+  "clubStatus": {
+    "recentFormSummary": "12月各项赛事 6战 5胜 1平 不败 · 轰入20球仅失4球",
+    "recentMatches": [
+      { "date": "12-21", "comp": "西甲", "venue": "客", "opponent": "拉科鲁尼亚", "score": "3-0", "result": "W" },
+      { "date": "12-17", "comp": "国王杯", "venue": "客", "opponent": "皇家阿维拉", "score": "3-1", "result": "W" },
+      { "date": "12-13", "comp": "西甲", "venue": "主", "opponent": "奥萨苏纳", "score": "5-0", "result": "W" },
+      { "date": "12-10", "comp": "欧冠", "venue": "客", "opponent": "阿森纳", "score": "4-2", "result": "W" },
+      { "date": "12-06", "comp": "西甲", "venue": "客", "opponent": "毕尔巴鄂", "score": "1-1", "result": "D" },
+      { "date": "12-02", "comp": "西甲", "venue": "客", "opponent": "皇家社会", "score": "4-0", "result": "W" }
+    ],
+    "standings": {
+      "laliga": {
+        "title": "西甲积分榜 (第18轮 · 冬歇期)",
+        "note": "皇马18轮仅丢14球高居西甲防守第一，紧追榜首巴萨",
+        "rows": [
+          { "rank": 1, "team": "巴塞罗那", "played": 18, "w": 17, "d": 0, "l": 1, "gd": "+52", "pts": 51, "isRealMadrid": false },
+          { "rank": 2, "team": "皇家马德里", "played": 18, "w": 14, "d": 1, "l": 3, "gd": "+33", "pts": 43, "isRealMadrid": true },
+          { "rank": 3, "team": "马德里竞技", "played": 18, "w": 12, "d": 2, "l": 4, "gd": "+17", "pts": 38, "isRealMadrid": false },
+          { "rank": 4, "team": "皇家贝蒂斯", "played": 17, "w": 10, "d": 4, "l": 3, "gd": "+7", "pts": 34, "isRealMadrid": false }
+        ]
+      },
+      "ucl": {
+        "title": "欧冠联赛阶段 (6轮全胜领跑!)",
+        "note": "客场4-2力克阿森纳后6战全胜积18分独占榜首，提前锁定直通16强席位",
+        "rank": 1,
+        "played": 6,
+        "record": "6胜 0平 0负",
+        "goals": "进22球 / 失10球 (+12)",
+        "points": 18
+      }
+    },
+    "teamLeaders": [
+      { "category": "队内头号射手", "player": "姆巴佩 (#10)", "stat": "25 球", "detail": "各项赛事24场25球 · 欧冠8球领跑射手榜" },
+      { "category": "队内助攻王", "player": "居莱尔 (#15)", "stat": "13 助攻", "detail": "西甲9助 + 欧冠4助 · 入围12月西甲最佳候选" },
+      { "category": "防线零封基石", "player": "库尔图瓦 (#1)", "stat": "仅失 14 球", "detail": "助皇马保持本赛季西甲最少失球纪录" }
+    ],
+    "injuries": [
+      { "player": "迪恩·赫伊森 (Dean Huijsen)", "pos": "中后卫", "injury": "右膝外侧副韧带轻度扭伤", "expectedReturn": "预计 2027年1月初复出", "status": "恢复顺利" },
+      { "player": "罗德里戈 (Rodrygo)", "pos": "前锋", "injury": "膝盖十字韧带及半月板术后康复冲刺", "expectedReturn": "预计 2027年1月上中旬归队", "status": "假期加练中" },
+      { "player": "劳尔·阿森西奥 (Raúl Asencio)", "pos": "中后卫", "injury": "胫骨手术后骨膜炎恢复", "expectedReturn": "预计 2027年1月中旬复出", "status": "单独训练" }
+    ],
+    "upcomingFixtures": [
+      {
+        "dateISO": "2027-01-03T23:15:00+08:00",
+        "dateDisplay": "2027-01-03 (周日)",
+        "comp": "西甲 · 第19轮",
+        "opponent": "赫塔费",
+        "venue": "伯纳乌球场 (主场)",
+        "tag": "新年首战"
+      },
+      {
+        "dateISO": "2027-01-07T04:00:00+08:00",
+        "dateDisplay": "2027-01-06/07",
+        "comp": "国王杯 · 1/8决赛",
+        "opponent": "欧罗巴 (CE Europa)",
+        "venue": "巴塞罗那 (客场)",
+        "tag": "淘汰赛"
+      },
+      {
+        "dateISO": "2027-01-10T04:00:00+08:00",
+        "dateDisplay": "2027-01-09/10",
+        "comp": "西甲 · 第20轮",
+        "opponent": "莱万特",
+        "venue": "伯纳乌球场 (主场)",
+        "tag": "主场抢分"
+      },
+      {
+        "dateISO": "2027-01-20T04:00:00+08:00",
+        "dateDisplay": "2027-01-19/20",
+        "comp": "欧冠联赛阶段 · 第7轮",
+        "opponent": "林茨 (LASK)",
+        "venue": "客场",
+        "tag": "冲击全胜"
+      }
+    ],
+    "latestNews": [
+      {
+        "date": "12月24日",
+        "tag": "球队盘点",
+        "title": "强势收官！皇马12月6战5胜1平轰20球，欧冠6连胜霸榜+西甲最佳防守",
+        "summary": "从客场4-0大胜皇社、欧冠4-2力克阿森纳，到收官战3-0完胜拉科鲁尼亚，穆里尼奥治下的皇马多达11名球员在12月取得进球，攻防效率渐入佳境。",
+        "source": "皇马中文资讯汇总"
+      },
+      {
+        "date": "12月23日",
+        "tag": "球星动态",
+        "title": "罗德里戈圣诞假期放弃休假留守基地加练，俱乐部同步推进续约谈判",
+        "summary": "经历了长达9个月的重伤恢复后，罗德里戈在巴尔德贝巴斯训练基地全力冲刺最后体能关，目标在1月魔鬼赛程为锋线提供强援。",
+        "source": "马卡报 / 阿斯报"
+      },
+      {
+        "date": "12月22日",
+        "tag": "主帅声音",
+        "title": "穆里尼奥表态冬窗留住恩德里克：1月三线8场硬仗需要每一位前锋",
+        "summary": "面对AC米兰等球队对恩德里克的租借意向，穆里尼奥明确希望巴西小将留队，在国王杯与密集联赛轮换中承担重任。",
+        "source": "西班牙媒体综合"
+      },
+      {
+        "date": "12月21日",
+        "tag": "数据焦点",
+        "title": "姆巴佩+居莱尔连线渐成杀招：居莱尔9次助攻领跑，姆总24场25球",
+        "summary": "居莱尔本赛季在前腰与右肋部的创造力彻底释放，已多次为姆巴佩送出手术刀直塞与反抢横传，入围西甲12月最佳球员候选。",
+        "source": "LaLiga 官方数据"
+      }
+    ]
+  }
+}

@@ -1,0 +1,614 @@
+(function () {
+  "use strict";
+
+  const FALLBACK_SVG =
+    "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1730"/><stop offset="100%" stop-color="#1d3b8b"/></linearGradient></defs>' +
+        '<rect width="640" height="480" fill="url(#g)"/>' +
+        '<circle cx="320" cy="230" r="70" fill="none" stroke="#e5be42" stroke-width="4"/>' +
+        '<text x="320" y="242" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="bold">HALA MADRID</text>' +
+      "</svg>"
+    );
+
+  function ratingClass(score) {
+    if (score === null || score === undefined) return "rating-neutral";
+    if (score >= 8.5) return "rating-gold";
+    if (score >= 7.5) return "rating-green";
+    return "rating-blue";
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toastMsg");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      el.hidden = true;
+    }, 2800);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(successMsg || "已复制到剪贴板！"),
+        () => fallbackCopy(text, successMsg)
+      );
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg || "已复制到剪贴板！");
+    } catch (_) {
+      showToast("请长按文本框手动复制");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderApp(data) {
+    if (!data || !data.lastMatch) return;
+    const { meta, lastMatch, clubStatus } = data;
+
+    // Topbar meta
+    document.getElementById("metaUpdatedAt").textContent =
+      "更新于 " + (meta.updatedAt || "");
+
+    // 1. Hero Match
+    document.getElementById("matchComp").textContent = lastMatch.competition;
+    document.getElementById("matchStatus").textContent = lastMatch.statusText;
+    document.getElementById("matchDate").textContent = lastMatch.dateBeijing;
+    document.getElementById("matchVenue").textContent = lastMatch.venue;
+
+    const home = lastMatch.homeTeam;
+    const away = lastMatch.awayTeam;
+    const homeCol = document.getElementById("homeTeamCol");
+    const awayCol = document.getElementById("awayTeamCol");
+    const homeBadge = document.getElementById("homeTeamBadge");
+    const awayBadge = document.getElementById("awayTeamBadge");
+
+    homeCol.classList.toggle("is-rm", !!lastMatch.isRealMadridHome);
+    awayCol.classList.toggle("is-rm", !lastMatch.isRealMadridHome);
+    homeBadge.classList.toggle("rm-avatar", !!lastMatch.isRealMadridHome);
+    awayBadge.classList.toggle("rm-avatar", !lastMatch.isRealMadridHome);
+
+    homeBadge.textContent = home.shortName;
+    awayBadge.textContent = away.shortName;
+    document.getElementById("homeTeamName").textContent = home.name;
+    document.getElementById("awayTeamName").textContent = away.name;
+    document.getElementById("homeTeamMeta").textContent =
+      `${home.formation} · ${home.coach}`;
+    document.getElementById("awayTeamMeta").textContent =
+      `${away.formation} · ${away.coach}`;
+
+    const homeScoreEl = document.getElementById("homeScore");
+    const awayScoreEl = document.getElementById("awayScore");
+    homeScoreEl.textContent = home.score;
+    awayScoreEl.textContent = away.score;
+    homeScoreEl.classList.toggle("rm-win", !!lastMatch.isRealMadridHome);
+    awayScoreEl.classList.toggle("rm-win", !lastMatch.isRealMadridHome);
+
+    document.getElementById("halfTimeTag").textContent =
+      `半场 ${home.halfTimeScore} - ${away.halfTimeScore}`;
+    document.getElementById("matchHeadline").textContent = lastMatch.headline;
+
+    // Goals & Assists
+    const goalsEl = document.getElementById("goalsList");
+    goalsEl.innerHTML = (lastMatch.goals || [])
+      .map(
+        (g) => `
+      <div class="goal-item">
+        <span class="goal-minute">${escapeHtml(g.minute)}</span>
+        <div class="goal-main">
+          <span class="goal-scorer">⚽ ${escapeHtml(g.scorer)}</span>
+          <span class="goal-type">${escapeHtml(g.type)} · ${escapeHtml(g.scoreAfter)}</span>
+          ${g.assist ? `<span class="goal-assist">🅰️ 助攻/制造：${escapeHtml(g.assist)}</span>` : ""}
+        </div>
+        ${g.highlight ? `<div class="goal-subdesc">${escapeHtml(g.highlight)}</div>` : ""}
+      </div>
+    `
+      )
+      .join("");
+
+    // MVP
+    if (lastMatch.mvp) {
+      const m = lastMatch.mvp;
+      document.getElementById("mvpStrip").innerHTML = `
+        <div class="mvp-inner">
+          <img class="mvp-photo" src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" onerror="this.src='${FALLBACK_SVG}'" />
+          <div>
+            <div class="mvp-title-row">
+              <span class="mvp-tag">⭐ 本场最佳球员 MVP</span>
+              <span class="mvp-name">#${escapeHtml(m.number)} ${escapeHtml(m.name)}</span>
+              <span class="mvp-rating-badge">${Number(m.rating).toFixed(1)} 分</span>
+            </div>
+            <p class="mvp-desc">${escapeHtml(m.summary)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Recent Form
+    document.getElementById("recentFormSummary").textContent =
+      clubStatus.recentFormSummary || "";
+    document.getElementById("recentFormPills").innerHTML = (
+      clubStatus.recentMatches || []
+    )
+      .map(
+        (m) => `
+      <div class="form-chip" title="${escapeHtml(m.date)} ${escapeHtml(m.comp)} (${escapeHtml(m.venue)}) vs ${escapeHtml(m.opponent)}">
+        <span class="form-chip-res res-${escapeHtml(m.result)}">${escapeHtml(m.score)}</span>
+        <span class="form-chip-opp">${escapeHtml(m.opponent)}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    // 2. Video Highlights (小洲侃球 primary + 天蓝足球 + 硬核足球)
+    const hlList = lastMatch.highlights || [];
+    const primaryHl = hlList.find((h) => h.isPrimary) || hlList[0];
+    const secondaryHls = hlList.filter((h) => h !== primaryHl);
+
+    function renderHlCard(h, isPrimary) {
+      if (!h) return "";
+      const firstChar = (h.creator || "皇").charAt(0);
+      return `
+        <article class="hl-card ${isPrimary ? "is-primary" : ""}">
+          <div>
+            <div class="hl-top-row">
+              <div class="hl-creator-wrap">
+                <div class="hl-avatar">${escapeHtml(firstChar)}</div>
+                <div>
+                  <div class="hl-creator-name">${escapeHtml(h.creator)}</div>
+                  <div class="hl-style-tag">${escapeHtml(h.styleTag)}</div>
+                </div>
+              </div>
+              <span class="hl-badge">${escapeHtml(h.badge)}</span>
+            </div>
+            <h3 class="hl-title">${escapeHtml(h.title)}</h3>
+            <p class="hl-desc">${escapeHtml(h.desc)}</p>
+          </div>
+          <div class="hl-actions">
+            <a class="btn-douyin" href="${escapeHtml(h.douyinVideoSearchUrl)}" target="_blank" rel="noopener noreferrer">
+              ▶ 抖音看本场解说
+            </a>
+            <a class="btn-xhs" href="${escapeHtml(h.xiaohongshuUrl)}" target="_blank" rel="noopener noreferrer">
+              📕 小红书同步切片
+            </a>
+            ${
+              isPrimary && h.douyinUserUrl
+                ? `<a class="btn-user-home" href="${escapeHtml(h.douyinUserUrl)}" target="_blank" rel="noopener noreferrer">🏠 博主抖音主页</a>`
+                : ""
+            }
+            <button type="button" class="btn-copy-kw" data-kw="${escapeHtml(h.searchKeyword)}">
+              📋 复制搜索词去App看
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    const hlContainer = document.getElementById("highlightsContainer");
+    hlContainer.innerHTML = `
+      ${renderHlCard(primaryHl, true)}
+      <div class="highlight-secondary-stack">
+        ${secondaryHls.map((h) => renderHlCard(h, false)).join("")}
+      </div>
+    `;
+
+    hlContainer.querySelectorAll(".btn-copy-kw").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kw = btn.getAttribute("data-kw") || "";
+        copyText(
+          kw,
+          `已复制「${kw}」，打开抖音或小红书粘贴即可观看！`
+        );
+      });
+    });
+
+    // Official links
+    document.getElementById("officialLinksGrid").innerHTML = (
+      lastMatch.officialLinks || []
+    )
+      .map(
+        (item) => `
+      <a class="official-link-item" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="official-link-tag">${escapeHtml(item.tag)} ↗</span>
+        <span class="official-link-label">${escapeHtml(item.label)}</span>
+      </a>
+    `
+      )
+      .join("");
+
+    // 3. Pitch Lineup & Player Ratings
+    const lineup = lastMatch.lineup || { starters: [], substitutes: [] };
+    document.getElementById("formationBadge").textContent =
+      lineup.formation || "4-2-3-1";
+    document.getElementById("coachLabel").textContent =
+      "主帅：" + (meta.coach || "何塞·穆里尼奥").split(" ")[0];
+
+    const pitchGrid = document.getElementById("pitchGrid");
+    const spotlight = document.getElementById("playerSpotlight");
+
+    pitchGrid.innerHTML = (lineup.starters || [])
+      .map(
+        (p, idx) => `
+      <button
+        type="button"
+        class="pitch-player ${p.pos === "GK" ? "is-gk" : ""} ${idx === (lineup.starters.length - 1) ? "is-active" : ""}"
+        style="grid-row: ${p.row}; grid-column: ${p.col};"
+        data-pidx="${idx}"
+      >
+        <div class="pitch-shirt">${escapeHtml(p.number)}</div>
+        <span class="pitch-rating-pill ${ratingClass(p.rating)}">${Number(p.rating).toFixed(1)}</span>
+        <span class="pitch-player-name">${escapeHtml(p.name)}</span>
+        <span class="pitch-player-badges">${escapeHtml((p.badges || []).slice(0, 2).join(" "))}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    function updateSpotlight(p) {
+      if (!p) return;
+      spotlight.innerHTML = `<strong>#${escapeHtml(p.number)} ${escapeHtml(p.name)}（${escapeHtml(p.pos)} · ${Number(p.rating).toFixed(1)}分）</strong>：${escapeHtml(p.note)}`;
+    }
+
+    const mvpStarter =
+      (lineup.starters || []).slice().sort((a, b) => b.rating - a.rating)[0];
+    updateSpotlight(mvpStarter);
+
+    pitchGrid.querySelectorAll(".pitch-player").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pitchGrid
+          .querySelectorAll(".pitch-player")
+          .forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const p = lineup.starters[Number(btn.getAttribute("data-pidx"))];
+        updateSpotlight(p);
+      });
+    });
+
+    // Sorted Starters Ratings Leaderboard
+    const sortedStarters = (lineup.starters || [])
+      .slice()
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+    document.getElementById("startersRatingsList").innerHTML = sortedStarters
+      .map(
+        (p) => `
+      <div class="rating-row">
+        <div class="rating-num">#${escapeHtml(p.number)}</div>
+        <div>
+          <div class="rating-info-top">
+            <span class="rating-name">${escapeHtml(p.name)}</span>
+            <span class="rating-pos">${escapeHtml(p.pos)}</span>
+            ${(p.badges || [])
+              .map((b) => `<span class="rating-mini-badge">${escapeHtml(b)}</span>`)
+              .join("")}
+          </div>
+          <div class="rating-note">${escapeHtml(p.note)}</div>
+        </div>
+        <div class="rating-score-box ${ratingClass(p.rating)}">${Number(p.rating).toFixed(1)}</div>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("subsRatingsList").innerHTML = (
+      lineup.substitutes || []
+    )
+      .map(
+        (s) => `
+      <div class="rating-row">
+        <div class="rating-num">#${escapeHtml(s.number)}</div>
+        <div>
+          <div class="rating-info-top">
+            <span class="rating-name">${escapeHtml(s.name)}</span>
+            <span class="rating-mini-badge">${escapeHtml(s.inMinute)} 换下 ${escapeHtml(s.replaced)}</span>
+          </div>
+          <div class="rating-note">${escapeHtml(s.note)}</div>
+        </div>
+        <div class="rating-score-box ${ratingClass(s.rating)}">${s.rating ? Number(s.rating).toFixed(1) : "—"}</div>
+      </div>
+    `
+      )
+      .join("");
+
+    // 4. Photos, Tactical Recap & Match Stats
+    const photosGrid = document.getElementById("matchPhotosGrid");
+    photosGrid.innerHTML = (lastMatch.photos || [])
+      .map(
+        (ph, i) => `
+      <article class="photo-card" data-photo-idx="${i}">
+        <div class="photo-img-wrap">
+          <img src="${escapeHtml(ph.src)}" alt="${escapeHtml(ph.title)}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
+          <span class="photo-tag">${escapeHtml(ph.tag)}</span>
+        </div>
+        <div class="photo-body">
+          <h4 class="photo-title">${escapeHtml(ph.title)}</h4>
+          <p class="photo-caption">${escapeHtml(ph.caption)}</p>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+
+    photosGrid.querySelectorAll(".photo-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const ph = lastMatch.photos[Number(card.getAttribute("data-photo-idx"))];
+        if (!ph) return;
+        const modal = document.getElementById("photoModal");
+        const img = document.getElementById("photoModalImg");
+        img.src = ph.src;
+        img.onerror = function () {
+          this.src = FALLBACK_SVG;
+        };
+        document.getElementById("photoModalTitle").textContent = ph.title;
+        document.getElementById("photoModalDesc").textContent = ph.caption;
+        modal.hidden = false;
+      });
+    });
+
+    document.getElementById("tacticalTakeaway").textContent =
+      lastMatch.tacticalTakeaway || "";
+    document.getElementById("keyMomentsList").innerHTML = (
+      lastMatch.keyMoments || []
+    )
+      .map(
+        (km) => `
+      <div class="timeline-item">
+        <span class="tl-min">${escapeHtml(km.minute)}</span>
+        <span>${escapeHtml(km.icon)}</span>
+        <span>${escapeHtml(km.text)}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("statsHomeLabel").textContent = home.name;
+    document.getElementById("statsAwayLabel").textContent = away.name;
+    document.getElementById("matchStatsList").innerHTML = (
+      lastMatch.stats || []
+    )
+      .map((st) => {
+        const total = (Number(st.home) || 0) + (Number(st.away) || 0) || 1;
+        const homePct = Math.round(((Number(st.home) || 0) / total) * 100);
+        const awayPct = 100 - homePct;
+        return `
+        <div class="stat-row">
+          <div class="stat-row-top">
+            <span>${escapeHtml(st.homeText)}</span>
+            <span class="stat-label">${escapeHtml(st.label)}</span>
+            <span class="rm-text">${escapeHtml(st.awayText)}</span>
+          </div>
+          <div class="stat-dual-bar">
+            <div class="stat-bar-home" style="width: ${homePct}%"></div>
+            <div class="stat-bar-away" style="width: ${awayPct}%"></div>
+          </div>
+        </div>
+      `;
+      })
+      .join("");
+
+    // 5. Club Status & Next Match Countdown
+    const nextFixture = (clubStatus.upcomingFixtures || [])[0];
+    if (nextFixture) {
+      const banner = document.getElementById("nextMatchBanner");
+      banner.innerHTML = `
+        <div class="next-match-info">
+          <span class="badge-gold">下一场焦点战预告 · ${escapeHtml(nextFixture.tag)}</span>
+          <h3>皇家马德里 vs ${escapeHtml(nextFixture.opponent)}</h3>
+          <div class="next-match-meta">${escapeHtml(nextFixture.dateDisplay)} · ${escapeHtml(nextFixture.comp)} · ${escapeHtml(nextFixture.venue)}</div>
+        </div>
+        <div class="countdown-boxes" id="countdownBoxes">
+          <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit">天</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-unit">小时</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-unit">分钟</span></div>
+        </div>
+      `;
+
+      const updateCountdown = () => {
+        const target = new Date(nextFixture.dateISO).getTime();
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const dEl = document.getElementById("cdDays");
+        if (!dEl) return;
+        dEl.textContent = String(d);
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      };
+      updateCountdown();
+      clearInterval(window._rmCdTimer);
+      window._rmCdTimer = setInterval(updateCountdown, 30000);
+    }
+
+    // Standings
+    const laliga = clubStatus.standings.laliga;
+    document.getElementById("laligaTableTitle").textContent =
+      "🏆 " + laliga.title;
+    document.getElementById("laligaTableNote").textContent = laliga.note;
+    document.getElementById("laligaTableBody").innerHTML = (laliga.rows || [])
+      .map(
+        (r) => `
+      <tr class="${r.isRealMadrid ? "is-rm-row" : ""}">
+        <td>${escapeHtml(r.rank)}</td>
+        <td>${escapeHtml(r.team)}</td>
+        <td>${escapeHtml(r.played)}</td>
+        <td>${r.w}/${r.d}/${r.l}</td>
+        <td>${escapeHtml(r.gd)}</td>
+        <td>${escapeHtml(r.pts)}</td>
+      </tr>
+    `
+      )
+      .join("");
+
+    const ucl = clubStatus.standings.ucl;
+    document.getElementById("uclHighlightBox").innerHTML = `
+      <div class="ucl-highlight-top">
+        <strong>⭐ ${escapeHtml(ucl.title)}</strong>
+        <span class="ucl-rank-pill">第 ${escapeHtml(ucl.rank)} 名 · ${escapeHtml(ucl.points)} 分</span>
+      </div>
+      <div style="font-size:13px;font-weight:700;">战绩：${escapeHtml(ucl.record)} · ${escapeHtml(ucl.goals)}</div>
+      <p class="ucl-highlight-note">${escapeHtml(ucl.note)}</p>
+    `;
+
+    // Team Leaders & Fixtures
+    document.getElementById("teamLeadersList").innerHTML = (
+      clubStatus.teamLeaders || []
+    )
+      .map(
+        (l) => `
+      <div class="leader-item">
+        <div class="leader-top">
+          <span class="leader-cat">${escapeHtml(l.category)}</span>
+          <span class="leader-stat">${escapeHtml(l.stat)}</span>
+        </div>
+        <div class="leader-player">${escapeHtml(l.player)}</div>
+        <div class="leader-detail">${escapeHtml(l.detail)}</div>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("upcomingFixturesList").innerHTML = (
+      clubStatus.upcomingFixtures || []
+    )
+      .map(
+        (f) => `
+      <div class="fixture-item">
+        <div>
+          <div class="fixture-opp">vs ${escapeHtml(f.opponent)}</div>
+          <div class="fixture-sub">${escapeHtml(f.dateDisplay)} · ${escapeHtml(f.comp)} · ${escapeHtml(f.venue)}</div>
+        </div>
+        <span class="fixture-tag">${escapeHtml(f.tag)}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    // Injuries
+    document.getElementById("injuriesList").innerHTML = (
+      clubStatus.injuries || []
+    )
+      .map(
+        (inj) => `
+      <div class="injury-item">
+        <div class="injury-top">
+          <span class="injury-player">${escapeHtml(inj.player)}</span>
+          <span class="injury-status">${escapeHtml(inj.status)}</span>
+        </div>
+        <div class="injury-desc">${escapeHtml(inj.pos)} · ${escapeHtml(inj.injury)}</div>
+        <div class="injury-return">⏱ ${escapeHtml(inj.expectedReturn)}</div>
+      </div>
+    `
+      )
+      .join("");
+
+    // 6. News
+    document.getElementById("latestNewsGrid").innerHTML = (
+      clubStatus.latestNews || []
+    )
+      .map(
+        (n) => `
+      <article class="news-card">
+        <div class="news-meta">
+          <span class="news-tag">${escapeHtml(n.tag)}</span>
+          <span class="news-date">${escapeHtml(n.date)}</span>
+          <span class="news-source">· ${escapeHtml(n.source)}</span>
+        </div>
+        <h3 class="news-title">${escapeHtml(n.title)}</h3>
+        <p class="news-summary">${escapeHtml(n.summary)}</p>
+      </article>
+    `
+      )
+      .join("");
+
+    // Setup WeChat Share Modal content
+    const shareModal = document.getElementById("shareModal");
+    const shareTextarea = document.getElementById("shareTextarea");
+    const openShareModal = () => {
+      const url = window.location.href;
+      const summary =
+        meta.shareSummary ||
+        `⚽ 皇马最新战报：${home.name} ${home.score}-${away.score} ${away.name}！${lastMatch.headline}`;
+      shareTextarea.value = `${summary}\n👉 点开直接看集锦与评分：${url}`;
+      shareModal.hidden = false;
+    };
+
+    document.getElementById("btnShareWechat").onclick = openShareModal;
+    document.getElementById("btnFooterShare").onclick = openShareModal;
+    document.getElementById("btnCopyShareText").onclick = () => {
+      copyText(
+        shareTextarea.value,
+        "已复制战报与链接！快去微信粘贴发给儿子吧 ⚽"
+      );
+      shareModal.hidden = true;
+    };
+  }
+
+  // Modal Close Bindings
+  document.addEventListener("DOMContentLoaded", () => {
+    const shareModal = document.getElementById("shareModal");
+    const photoModal = document.getElementById("photoModal");
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      shareModal.hidden = true;
+    });
+    document.getElementById("btnClosePhoto").addEventListener("click", () => {
+      photoModal.hidden = true;
+    });
+    [shareModal, photoModal].forEach((m) => {
+      m.addEventListener("click", (e) => {
+        if (e.target === m) m.hidden = true;
+      });
+    });
+
+    // Quick-nav active state
+    const pills = document.querySelectorAll(".nav-pill");
+    pills.forEach((p) => {
+      p.addEventListener("click", () => {
+        pills.forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+      });
+    });
+
+    // 1. Instant render from embedded match-data.js (works on file:// & instant 0ms first paint)
+    if (window.HALA_MADRID_DATA) {
+      renderApp(window.HALA_MADRID_DATA);
+    }
+
+    // 2. Dynamic refresh from match-data.json over HTTP/HTTPS (bypasses browser/WeChat cache)
+    if (window.location.protocol.startsWith("http")) {
+      fetch("data/match-data.json?t=" + Date.now(), { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((freshData) => {
+          if (freshData && freshData.lastMatch) {
+            window.HALA_MADRID_DATA = freshData;
+            renderApp(freshData);
+          }
+        })
+        .catch(() => {});
+    }
+  });
+})();

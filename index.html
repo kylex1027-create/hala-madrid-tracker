@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>皇马动态追踪站 · 上一场战报、小洲侃球集锦与球员评分 | Hala Madrid</title>
+  <meta name="description" content="动态追踪皇家马德里最新一场比赛比分、进球助攻、小洲侃球/天蓝足球/硬核足球视频集锦、球员评分、首发阵容、积分榜与俱乐部日常动态。" />
+  <!-- OpenGraph / 微信转发卡片元信息 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="⚽ 皇马动态追踪站 · 最新战报 & 解说集锦" />
+  <meta property="og:description" content="比分、进球助攻、《小洲侃球》主推解说集锦、全场球员评分与俱乐部最新动态一站速览。" />
+  <meta property="og:image" content="assets/images/crest-share.svg" />
+  <meta name="theme-color" content="#0b162c" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/crest-share.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 (兼顾桌面 Chrome 收藏与手机微信单手浏览) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="皇马动态追踪站">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="27" r="16" stroke="#d4af37" stroke-width="2.6" fill="#ffffff"/>
+            <path d="M13 36L34 17" stroke="#1d3b8b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M17 12L20 7L24 10L28 7L31 12H17Z" fill="#d4af37" stroke="#d4af37" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="24" y="32" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b162c" font-family="-apple-system, sans-serif">RM</text>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">皇马动态追踪站</span>
+          <span class="brand-sub" id="metaUpdatedAt">赛后动态实时同步</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-share" id="btnShareWechat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>转发给儿子 / 微信分享</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 快捷锚点导航条 -->
+    <nav class="quick-nav" aria-label="页面章节快捷跳转">
+      <div class="container quick-nav-inner">
+        <a href="#last-match" class="nav-pill active">本场比分&amp;进球</a>
+        <a href="#highlights" class="nav-pill">小洲侃球&amp;集锦</a>
+        <a href="#ratings-lineup" class="nav-pill">球员评分&amp;阵容</a>
+        <a href="#photos-stats" class="nav-pill">现场图&amp;技术统计</a>
+        <a href="#club-status" class="nav-pill">积分榜&amp;常规动态</a>
+        <a href="#latest-news" class="nav-pill">最新新闻</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="main-content">
+    <!-- ==================== 1. 最核心板块：皇马上一场比赛状态 ==================== -->
+    <section id="last-match" class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-meta-row">
+            <div class="hero-badges">
+              <span class="badge-gold" id="matchComp">西甲联赛</span>
+              <span class="badge-status" id="matchStatus">全场结束</span>
+            </div>
+            <div class="hero-time-venue">
+              <span id="matchDate">--</span>
+              <span class="dot-sep">·</span>
+              <span id="matchVenue">--</span>
+            </div>
+          </div>
+
+          <!-- 核心比分牌 -->
+          <div class="scoreboard" id="scoreboard">
+            <div class="team-col" id="homeTeamCol">
+              <div class="team-avatar" id="homeTeamBadge">DEP</div>
+              <div class="team-name" id="homeTeamName">主队</div>
+              <div class="team-meta" id="homeTeamMeta">4-4-2</div>
+            </div>
+
+            <div class="score-center">
+              <div class="score-numbers">
+                <span class="score-num" id="homeScore">0</span>
+                <span class="score-colon">:</span>
+                <span class="score-num" id="awayScore">3</span>
+              </div>
+              <div class="halftime-tag" id="halfTimeTag">半场 0 - 1</div>
+            </div>
+
+            <div class="team-col is-rm" id="awayTeamCol">
+              <div class="team-avatar rm-avatar" id="awayTeamBadge">RMA</div>
+              <div class="team-name" id="awayTeamName">皇家马德里</div>
+              <div class="team-meta" id="awayTeamMeta">4-2-3-1</div>
+            </div>
+          </div>
+
+          <!-- 战报一句话标题 -->
+          <h1 class="hero-headline" id="matchHeadline">加载最新比赛战报中...</h1>
+
+          <!-- 进球与助攻重点清单 (一眼抓重点) -->
+          <div class="goals-box">
+            <div class="goals-box-header">
+              <span class="section-kicker">GOALS &amp; ASSISTS</span>
+              <strong>本场进球与助攻明细</strong>
+            </div>
+            <div class="goals-list" id="goalsList"></div>
+          </div>
+
+          <!-- 全场最佳 MVP + 近期球队状态走势条 -->
+          <div class="hero-bottom-grid">
+            <div class="mvp-strip" id="mvpStrip"></div>
+            <div class="form-strip">
+              <div class="form-strip-top">
+                <span class="form-label">皇马近期状态走势</span>
+                <span class="form-summary" id="recentFormSummary">--</span>
+              </div>
+              <div class="form-pills" id="recentFormPills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 视频集锦与热门解说 (小洲侃球为主) ==================== -->
+    <section id="highlights" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">VIDEO &amp; COMMENTARY</span>
+            <h2 class="section-title">赛后视频集锦 &amp; 热门博主解说</h2>
+          </div>
+          <p class="section-desc">以 <strong>《小洲侃球》</strong> 为主推首选，同步聚合《天蓝足球》《硬核足球》及官方全场集锦（支持 Chrome 直达与微信一键复制口令）。</p>
+        </div>
+
+        <!-- 主推：小洲侃球 + 两大热门账号 -->
+        <div class="highlights-layout" id="highlightsContainer"></div>
+
+        <!-- 官方集锦与权威配套资讯快捷条 -->
+        <div class="official-links-card">
+          <div class="official-links-title">📺 官方全场集锦 &amp; 完整赛后配套入口</div>
+          <div class="official-links-grid" id="officialLinksGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 球员评分 & 首发阵型阵容 ==================== -->
+    <section id="ratings-lineup" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">LINEUP &amp; RATINGS</span>
+            <h2 class="section-title">皇马本场阵容 &amp; 球员赛后评分</h2>
+          </div>
+          <p class="section-desc">点击球场上的球员图标可查看单场详细点评；右侧按评分高低完整展示首发 11 人与替补表现。</p>
+        </div>
+
+        <div class="lineup-ratings-grid">
+          <!-- 可视化战术球场阵型图 -->
+          <div class="pitch-card">
+            <div class="pitch-card-header">
+              <div>
+                <strong>皇家马德里首发阵型</strong>
+                <span class="formation-pill" id="formationBadge">4-2-3-1</span>
+              </div>
+              <span class="coach-tag" id="coachLabel">主帅：穆里尼奥</span>
+            </div>
+
+            <div class="football-pitch" id="footballPitch" aria-label="皇马首发战术站位图">
+              <div class="pitch-line-half"></div>
+              <div class="pitch-circle"></div>
+              <div class="pitch-box-top"></div>
+              <div class="pitch-box-bottom"></div>
+              <div class="pitch-grid" id="pitchGrid"></div>
+            </div>
+
+            <!-- 选中球员点评浮层条 -->
+            <div class="selected-player-Spotlight" id="playerSpotlight">
+              点击上方任意球员查看本场发挥亮点
+            </div>
+          </div>
+
+          <!-- 球员评分排行榜 + 替补名单 -->
+          <div class="ratings-card">
+            <div class="ratings-card-header">
+              <h3>全场球员评分榜</h3>
+              <div class="rating-legend">
+                <span class="legend-dot gold">8.5+ 惊艳</span>
+                <span class="legend-dot green">7.5+ 优秀</span>
+                <span class="legend-dot blue">7.0+ 稳健</span>
+              </div>
+            </div>
+            <div class="ratings-list" id="startersRatingsList"></div>
+
+            <div class="subs-divider">
+              <span>🔄 本场替补登场球员</span>
+            </div>
+            <div class="subs-list" id="subsRatingsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 赛况组图 + 战术复盘 + 全场技术统计 ==================== -->
+    <section id="photos-stats" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">PHOTOS, RECAP &amp; STATS</span>
+            <h2 class="section-title">赛场焦点图片 &amp; 完整数据复盘</h2>
+          </div>
+          <p class="section-desc">定格本场关键人物与赛场瞬间，附完整全场技术统计对比与比赛时间轴。</p>
+        </div>
+
+        <!-- 比赛照片画廊 -->
+        <div class="photos-grid" id="matchPhotosGrid"></div>
+
+        <!-- 战术复盘 + 关键时间轴 | 全场技术统计对比 -->
+        <div class="recap-stats-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>📋 赛后战术复盘 &amp; 关键节点</h3>
+            </div>
+            <p class="tactical-paragraph" id="tacticalTakeaway"></p>
+            <div class="timeline-list" id="keyMomentsList"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>📊 全场核心技术统计</h3>
+              <div class="stats-team-labels">
+                <span id="statsHomeLabel">主队</span>
+                <span class="rm-text" id="statsAwayLabel">皇家马德里</span>
+              </div>
+            </div>
+            <div class="stats-bars-list" id="matchStatsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 球队平时俱乐部常规情况 ==================== -->
+    <section id="club-status" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">CLUB REGULAR PULSE</span>
+            <h2 class="section-title">皇马俱乐部日常常规动态</h2>
+          </div>
+          <p class="section-desc">涵盖下一场比赛倒计时、西甲与欧冠双线积分形势、队内赛季数据王及伤病复出时间表。</p>
+        </div>
+
+        <!-- 下一场比赛预告 & 倒计时横幅 -->
+        <div class="next-match-banner" id="nextMatchBanner"></div>
+
+        <div class="club-grid-3">
+          <!-- 西甲 & 欧冠双线积分榜 -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3 id="laligaTableTitle">🏆 西甲积分榜</h3>
+            </div>
+            <p class="panel-subnote" id="laligaTableNote"></p>
+            <div class="table-wrap">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>球队</th>
+                    <th>场</th>
+                    <th>胜/平/负</th>
+                    <th>净胜</th>
+                    <th>积分</th>
+                  </tr>
+                </thead>
+                <tbody id="laligaTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="ucl-highlight-box" id="uclHighlightBox"></div>
+          </div>
+
+          <!-- 队内数据王 + 近期赛程表 -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>👑 赛季队内数据王 &amp; 未来赛程</h3>
+            </div>
+            <div class="leaders-list" id="teamLeadersList"></div>
+
+            <div class="mini-divider">📅 接下来赛程日历</div>
+            <div class="fixtures-list" id="upcomingFixturesList"></div>
+          </div>
+
+          <!-- 医疗室伤病与停赛情况 -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>🏥 伤病与康复追踪</h3>
+            </div>
+            <p class="panel-subnote">实时跟进巴尔德贝巴斯基地伤员恢复与预计归队节点</p>
+            <div class="injuries-list" id="injuriesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 皇马最新新闻 ==================== -->
+    <section id="latest-news" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">LATEST NEWS</span>
+            <h2 class="section-title">皇马最新新闻与场外资讯</h2>
+          </div>
+          <p class="section-desc">精选赛后反响、主帅表态、球星加练与转会续约权威动态。</p>
+        </div>
+
+        <div class="news-grid" id="latestNewsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>HALA MADRID Y NADA MÁS · 皇马动态追踪站</strong>
+        <p>赛后次日早上 09:00 自动更新最新战报并通过飞书机器人推送 · 适配 Chrome 桌面收藏与微信移动端分享</p>
+      </div>
+      <button type="button" class="btn-outline-light" id="btnFooterShare">一键复制战报发给儿子</button>
+    </div>
+  </footer>
+
+  <!-- 微信转发 / 分享弹窗 -->
+  <div class="modal-backdrop" id="shareModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-header">
+        <h3 id="shareModalTitle">📲 转发给儿子（微信一键分享）</h3>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="关闭">✕</button>
+      </div>
+      <p class="modal-tip">已为您生成本场皇马核心战报摘要与网页链接，点击下方按钮复制后，直接粘贴到与儿子的微信聊天框即可点开浏览：</p>
+      <textarea class="share-textarea" id="shareTextarea" rows="5" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-gold" id="btnCopyShareText">一键复制战报 + 网页链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片放大预览弹窗 -->
+  <div class="modal-backdrop" id="photoModal" hidden>
+    <div class="photo-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close photo-close" id="btnClosePhoto" aria-label="关闭图片">✕</button>
+      <img id="photoModalImg" src="" alt="" />
+      <div class="photo-modal-caption">
+        <strong id="photoModalTitle"></strong>
+        <p id="photoModalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/match-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
