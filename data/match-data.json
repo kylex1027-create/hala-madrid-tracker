@@ -6,7 +6,7 @@
     "coach": "何塞·穆里尼奥 (José Mourinho)",
     "updatedAt": "2026-12-24 22:35 (北京时间)",
     "postMatchTag": "2026 年度收官战 · 客场完胜零封",
-    "shareSummary": "⚽ 皇马最新战报：拉科鲁尼亚 0-3 皇家马德里！姆巴佩2球1助独造3球、贝林厄姆远射锁定胜局、居莱尔抢断助攻、库尔图瓦7次神扑零封！点开看《小洲侃球》解说集锦、全场球员评分与最新积分榜"
+    "shareSummary": "⚽ 皇马最新战报：拉科鲁尼亚 0-3 皇家马德里！姆巴佩2球1助独造3球、贝林厄姆远射锁定胜局、居莱尔抢断助攻、库尔图瓦7次神扑零封！点开看《小周看球》解说集锦、全场球员评分与最新积分榜"
   },
   "lastMatch": {
     "matchId": "2026-12-21-laliga-md18-dep-rma",
@@ -117,16 +117,16 @@
     "highlights": [
       {
         "id": "xiaozhou",
-        "creator": "小洲侃球",
+        "creator": "小周看球",
         "isPrimary": true,
         "badge": "主推首选 · 必看解说",
         "styleTag": "激情复盘 · 皇马死忠视角 · 重点突出",
-        "title": "《小洲侃球》赛后激情解说：皇马 3-0 拉科鲁尼亚！姆总独造三球，裤袜7扑封神！",
+        "title": "《小周看球》赛后激情解说：皇马 3-0 拉科鲁尼亚！姆总独造三球，裤袜7扑封神！",
         "desc": "重点拆解姆巴佩生日周爆发状态、居莱尔前腰化学反应，以及穆里尼奥中场换上B席的胜负手调整。",
-        "searchKeyword": "小洲侃球 皇马 拉科鲁尼亚",
-        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%B0%8F%E6%B4%B2%E4%BE%83%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
-        "douyinUserUrl": "https://www.douyin.com/search/%E5%B0%8F%E6%B4%B2%E4%BE%83%E7%90%83?type=user",
-        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E6%B4%B2%E4%BE%83%E7%90%83%20%E7%9A%87%E9%A9%AC"
+        "searchKeyword": "小周看球 皇马 拉科鲁尼亚",
+        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%B0%8F%E5%91%A8%E7%9C%8B%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
+        "douyinUserUrl": "https://www.douyin.com/search/%E5%B0%8F%E5%91%A8%E7%9C%8B%E7%90%83?type=user",
+        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E5%91%A8%E7%9C%8B%E7%90%83%20%E7%9A%87%E9%A9%AC"
       },
       {
         "id": "tianlan",

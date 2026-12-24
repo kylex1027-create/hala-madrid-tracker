@@ -163,7 +163,7 @@
       )
       .join("");
 
-    // 2. Video Highlights (小洲侃球 primary + 天蓝足球 + 硬核足球)
+    // 2. Video Highlights (小周看球 primary + 天蓝足球 + 硬核足球)
     const hlList = lastMatch.highlights || [];
     const primaryHl = hlList.find((h) => h.isPrimary) || hlList[0];
     const secondaryHls = hlList.filter((h) => h !== primaryHl);
