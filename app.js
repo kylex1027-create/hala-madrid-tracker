@@ -163,7 +163,7 @@
       )
       .join("");
 
-    // 2. Video Highlights (小周看球 primary + 天蓝足球 + 硬核足球)
+    // 2. Video Highlights (小周侃球 primary + 天蓝足球 + 硬核足球)
     const hlList = lastMatch.highlights || [];
     const primaryHl = hlList.find((h) => h.isPrimary) || hlList[0];
     const secondaryHls = hlList.filter((h) => h !== primaryHl);
@@ -186,17 +186,25 @@
             </div>
             <h3 class="hl-title">${escapeHtml(h.title)}</h3>
             <p class="hl-desc">${escapeHtml(h.desc)}</p>
+            ${h.profileNote ? `<p class="hl-style-tag" style="margin:-8px 0 14px;">📌 ${escapeHtml(h.profileNote)}</p>` : ""}
           </div>
           <div class="hl-actions">
-            <a class="btn-douyin" href="${escapeHtml(h.douyinVideoSearchUrl)}" target="_blank" rel="noopener noreferrer">
-              ▶ 抖音看本场解说
-            </a>
-            <a class="btn-xhs" href="${escapeHtml(h.xiaohongshuUrl)}" target="_blank" rel="noopener noreferrer">
-              📕 小红书同步切片
+            ${
+              h.douyinUserUrl
+                ? `<a class="btn-douyin" href="${escapeHtml(h.douyinUserUrl)}" target="_blank" rel="noopener noreferrer">🏠 进入抖音主页</a>`
+                : ""
+            }
+            <a class="btn-user-home" href="${escapeHtml(h.douyinVideoSearchUrl)}" target="_blank" rel="noopener noreferrer">
+              ▶ 搜本场解说视频
             </a>
             ${
-              isPrimary && h.douyinUserUrl
-                ? `<a class="btn-user-home" href="${escapeHtml(h.douyinUserUrl)}" target="_blank" rel="noopener noreferrer">🏠 博主抖音主页</a>`
+              h.xiaohongshuUrl
+                ? `<a class="btn-xhs" href="${escapeHtml(h.xiaohongshuUrl)}" target="_blank" rel="noopener noreferrer">📕 小红书</a>`
+                : ""
+            }
+            ${
+              h.weiboUrl
+                ? `<a class="btn-xhs" href="${escapeHtml(h.weiboUrl)}" target="_blank" rel="noopener noreferrer">📣 微博</a>`
                 : ""
             }
             <button type="button" class="btn-copy-kw" data-kw="${escapeHtml(h.searchKeyword)}">
@@ -561,7 +569,7 @@
     document.getElementById("btnCopyShareText").onclick = () => {
       copyText(
         shareTextarea.value,
-        "已复制战报与链接！快去微信粘贴发给儿子吧 ⚽"
+        "已复制战报与链接！快去微信粘贴分享吧 ⚽"
       );
       shareModal.hidden = true;
     };

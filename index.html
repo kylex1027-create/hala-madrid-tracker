@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>皇马动态追踪站 · 上一场战报、小周看球集锦与球员评分 | Hala Madrid</title>
-  <meta name="description" content="动态追踪皇家马德里最新一场比赛比分、进球助攻、小周看球/天蓝足球/硬核足球视频集锦、球员评分、首发阵容、积分榜与俱乐部日常动态。" />
+  <title>皇马动态追踪站 · 上一场战报、小周侃球集锦与球员评分 | Hala Madrid</title>
+  <meta name="description" content="动态追踪皇家马德里最新一场比赛比分、进球助攻、小周侃球/天蓝足球/硬核足球视频集锦、球员评分、首发阵容、积分榜与俱乐部日常动态。" />
   <!-- OpenGraph / 微信转发卡片元信息 -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="⚽ 皇马动态追踪站 · 最新战报 & 解说集锦" />
-  <meta property="og:description" content="比分、进球助攻、《小周看球》主推解说集锦、全场球员评分与俱乐部最新动态一站速览。" />
+  <meta property="og:description" content="比分、进球助攻、《小周侃球》主推解说集锦、全场球员评分与俱乐部最新动态一站速览。" />
   <meta property="og:image" content="assets/images/crest-share.svg" />
   <meta name="theme-color" content="#0b162c" />
   <link rel="icon" type="image/svg+xml" href="assets/images/crest-share.svg" />
@@ -42,7 +42,7 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
-          <span>转发给儿子 / 微信分享</span>
+          <span>微信分享</span>
         </button>
       </div>
     </div>
@@ -51,7 +51,7 @@
     <nav class="quick-nav" aria-label="页面章节快捷跳转">
       <div class="container quick-nav-inner">
         <a href="#last-match" class="nav-pill active">本场比分&amp;进球</a>
-        <a href="#highlights" class="nav-pill">小周看球&amp;集锦</a>
+        <a href="#highlights" class="nav-pill">小周侃球&amp;集锦</a>
         <a href="#ratings-lineup" class="nav-pill">球员评分&amp;阵容</a>
         <a href="#photos-stats" class="nav-pill">现场图&amp;技术统计</a>
         <a href="#club-status" class="nav-pill">积分榜&amp;常规动态</a>
@@ -128,7 +128,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. 视频集锦与热门解说 (小周看球为主) ==================== -->
+    <!-- ==================== 2. 视频集锦与热门解说 (小周侃球为主) ==================== -->
     <section id="highlights" class="section-block">
       <div class="container">
         <div class="section-header">
@@ -136,10 +136,10 @@
             <span class="section-tag">VIDEO &amp; COMMENTARY</span>
             <h2 class="section-title">赛后视频集锦 &amp; 热门博主解说</h2>
           </div>
-          <p class="section-desc">以 <strong>《小周看球》</strong> 为主推首选，同步聚合《天蓝足球》《硬核足球》及官方全场集锦（支持 Chrome 直达与微信一键复制口令）。</p>
+          <p class="section-desc">以 <strong>《小周侃球》</strong> 为主推首选，同步聚合《天蓝足球》《硬核足球》及官方全场集锦（支持 Chrome 直达与微信一键复制口令）。</p>
         </div>
 
-        <!-- 主推：小周看球 + 两大热门账号 -->
+        <!-- 主推：小周侃球 + 两大热门账号 -->
         <div class="highlights-layout" id="highlightsContainer"></div>
 
         <!-- 官方集锦与权威配套资讯快捷条 -->
@@ -330,7 +330,7 @@
         <strong>HALA MADRID Y NADA MÁS · 皇马动态追踪站</strong>
         <p>赛后次日早上 09:00 自动更新最新战报并通过飞书机器人推送 · 适配 Chrome 桌面收藏与微信移动端分享</p>
       </div>
-      <button type="button" class="btn-outline-light" id="btnFooterShare">一键复制战报发给儿子</button>
+      <button type="button" class="btn-outline-light" id="btnFooterShare">一键复制战报分享</button>
     </div>
   </footer>
 
@@ -338,10 +338,10 @@
   <div class="modal-backdrop" id="shareModal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
       <div class="modal-header">
-        <h3 id="shareModalTitle">📲 转发给儿子（微信一键分享）</h3>
+        <h3 id="shareModalTitle">📲 微信一键分享</h3>
         <button type="button" class="modal-close" id="btnCloseModal" aria-label="关闭">✕</button>
       </div>
-      <p class="modal-tip">已为您生成本场皇马核心战报摘要与网页链接，点击下方按钮复制后，直接粘贴到与儿子的微信聊天框即可点开浏览：</p>
+      <p class="modal-tip">已为您生成本场皇马核心战报摘要与网页链接，点击下方按钮复制后，直接粘贴到微信聊天框即可点开浏览：</p>
       <textarea class="share-textarea" id="shareTextarea" rows="5" readonly></textarea>
       <div class="modal-actions">
         <button type="button" class="btn-primary-gold" id="btnCopyShareText">一键复制战报 + 网页链接</button>

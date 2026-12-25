@@ -7,7 +7,7 @@ window.HALA_MADRID_DATA = {
     "coach": "何塞·穆里尼奥 (José Mourinho)",
     "updatedAt": "2026-12-24 22:35 (北京时间)",
     "postMatchTag": "2026 年度收官战 · 客场完胜零封",
-    "shareSummary": "⚽ 皇马最新战报：拉科鲁尼亚 0-3 皇家马德里！姆巴佩2球1助独造3球、贝林厄姆远射锁定胜局、居莱尔抢断助攻、库尔图瓦7次神扑零封！点开看《小周看球》解说集锦、全场球员评分与最新积分榜"
+    "shareSummary": "⚽ 皇马最新战报：拉科鲁尼亚 0-3 皇家马德里！姆巴佩2球1助独造3球、贝林厄姆远射锁定胜局、居莱尔抢断助攻、库尔图瓦7次神扑零封！点开看《小周侃球》解说集锦、全场球员评分与最新积分榜"
   },
   "lastMatch": {
     "matchId": "2026-12-21-laliga-md18-dep-rma",
@@ -146,16 +146,19 @@ window.HALA_MADRID_DATA = {
     "highlights": [
       {
         "id": "xiaozhou",
-        "creator": "小周看球",
+        "creator": "小周侃球",
         "isPrimary": true,
         "badge": "主推首选 · 必看解说",
-        "styleTag": "激情复盘 · 皇马死忠视角 · 重点突出",
-        "title": "《小周看球》赛后激情解说：皇马 3-0 拉科鲁尼亚！姆总独造三球，裤袜7扑封神！",
+        "styleTag": "最快赛事集锦 · 进球剪辑 · 赛况点评",
+        "title": "《小周侃球》赛后激情解说：皇马 3-0 拉科鲁尼亚！姆总独造三球，裤袜7扑封神！",
         "desc": "重点拆解姆巴佩生日周爆发状态、居莱尔前腰化学反应，以及穆里尼奥中场换上B席的胜负手调整。",
-        "searchKeyword": "小周看球 皇马 拉科鲁尼亚",
-        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%B0%8F%E5%91%A8%E7%9C%8B%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
-        "douyinUserUrl": "https://www.douyin.com/search/%E5%B0%8F%E5%91%A8%E7%9C%8B%E7%90%83?type=user",
-        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%B0%8F%E5%91%A8%E7%9C%8B%E7%90%83%20%E7%9A%87%E9%A9%AC"
+        "searchKeyword": "小周侃球 皇马 拉科鲁尼亚",
+        "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%B0%8F%E5%91%A8%E4%BE%83%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
+        "douyinUserUrl": "https://www.douyin.com/user/MS4wLjABAAAAal4gje4d39ZOJ_8-9iYERrEVTCXqfaJd6Wm9-V9pF1pOwIlqeA-CKFu3oNSgrNSr",
+        "xiaohongshuUrl": "",
+        "douyinId": "58290001696",
+        "profileNote": "抖音号 58290001696 · 约92万粉丝 · 做最快最好的足球赛事集锦",
+        "weiboUrl": "https://s.weibo.com/user?q=%E5%B0%8F%E5%91%A8%E4%BE%83%E7%90%83%E8%B5%9B%E4%BA%8B%E9%80%9F%E9%80%92"
       },
       {
         "id": "tianlan",
@@ -167,8 +170,10 @@ window.HALA_MADRID_DATA = {
         "desc": "节奏紧凑的高燃进球集锦与赛后热点话题盘点，适合3分钟快速回顾全场精华。",
         "searchKeyword": "天蓝足球 皇马 拉科鲁尼亚",
         "douyinVideoSearchUrl": "https://www.douyin.com/search/%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
-        "douyinUserUrl": "https://www.douyin.com/search/%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83?type=user",
-        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC"
+        "douyinUserUrl": "https://www.douyin.com/user/MS4wLjABAAAA40iznPHvotPHw4VR2S4paywMbGUdPTc85b0Y5FbCIMUE3bq9THl6eha6dNTWaC2H",
+        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A9%E8%93%9D%E8%B6%B3%E7%90%83",
+        "douyinId": "TianLfootball",
+        "profileNote": "抖音号 TianLfootball · 百万级粉丝"
       },
       {
         "id": "yinghe",
@@ -181,7 +186,8 @@ window.HALA_MADRID_DATA = {
         "searchKeyword": "硬核足球 皇马 拉科鲁尼亚",
         "douyinVideoSearchUrl": "https://www.douyin.com/search/%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC%20%E6%8B%89%E7%A7%91%E9%B2%81%E5%B0%BC%E4%BA%9A?type=video",
         "douyinUserUrl": "https://www.douyin.com/search/%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83?type=user",
-        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83%20%E7%9A%87%E9%A9%AC"
+        "xiaohongshuUrl": "https://www.xiaohongshu.com/search_result?keyword=%E7%A1%AC%E6%A0%B8%E8%B6%B3%E7%90%83",
+        "profileNote": "主页地址未能精确核实，按账号名搜索"
       }
     ],
     "officialLinks": [
