@@ -59,7 +59,7 @@
   <main id="top" class="main-content">
     <!-- ==================== 1. 最核心板块：皇马上一场比赛状态 ==================== -->
     <section id="last-match" class="hero-section">
-      <div class="container">
+      <div class="container hero-layout">
         <div class="hero-card">
           <div class="hero-meta-row">
             <div class="hero-badges">
@@ -121,22 +121,18 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 1.5 首页小栏目：皇马后续赛程 & 下一场前瞻入口 ==================== -->
-    <section id="upcoming-schedule" class="home-schedule-section">
-      <div class="container">
-        <div class="home-schedule-box">
-          <div class="home-schedule-header">
-            <div class="home-schedule-title-wrap">
-              <span class="home-schedule-kicker">UPCOMING</span>
-              <h2 class="home-schedule-title">📅 皇马后续赛程信息</h2>
+        <!-- 首页右侧垂直栏：皇马后续赛程 & 下一场前瞻入口 -->
+        <aside id="upcoming-schedule" class="hero-schedule-sidebar" aria-label="皇马后续赛程信息">
+          <div class="hero-sidebar-header">
+            <div class="hero-sidebar-title-wrap">
+              <span class="section-kicker">UPCOMING</span>
+              <h2 class="hero-sidebar-title">📅 皇马后续赛程</h2>
             </div>
-            <span class="home-schedule-hint">点击「下一场比赛」查看完整赛前前瞻与比分预测 🔮</span>
+            <p class="hero-sidebar-hint">点击下一场比赛查看赛前前瞻预测 🔮</p>
           </div>
-          <div class="schedule-cards-row" id="homeScheduleStrip"></div>
-        </div>
+          <div class="schedule-cards-vertical" id="homeScheduleStrip"></div>
+        </aside>
       </div>
     </section>
 

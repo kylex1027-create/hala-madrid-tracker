@@ -1739,87 +1739,84 @@ body {
   text-align: center;
 }
 
-/* ==================== 1.5 首页小栏目：后续赛程 & 前瞻预测 ==================== */
-.home-schedule-section {
-  background: var(--bg-page);
-  padding: 20px 0 4px;
+/* ==================== 1.5 首页右侧垂直栏：后续赛程 & 前瞻预测 ==================== */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 18px;
+  align-items: stretch;
 }
 
-.home-schedule-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
+.hero-schedule-sidebar {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(7, 16, 34, 0.56));
+  border: 1px solid rgba(229, 190, 66, 0.35);
   border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-sm);
+  padding: 18px 16px;
+  color: #ffffff;
+  box-shadow: var(--shadow-hero);
+  display: flex;
+  flex-direction: column;
 }
 
-.home-schedule-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.hero-sidebar-header {
   margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.home-schedule-title-wrap {
+.hero-sidebar-title-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.home-schedule-kicker {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  background: #eef2ff;
-  color: var(--rm-royal);
-  padding: 2px 7px;
-  border-radius: 5px;
-}
-
-.home-schedule-title {
+.hero-sidebar-title {
   margin: 0;
   font-size: 16.5px;
   font-weight: 800;
-  color: var(--rm-navy-900);
+  color: #ffffff;
 }
 
-.home-schedule-hint {
+.hero-sidebar-hint {
+  margin: 5px 0 0;
   font-size: 12px;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.schedule-cards-row {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+.schedule-cards-vertical {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
+  flex: 1;
 }
 
 .sched-card {
-  background: var(--bg-page);
-  border: 1px solid var(--border-light);
+  background: rgba(7, 16, 34, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
-  padding: 11px 13px;
+  padding: 11px 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
+  gap: 5px;
   text-align: left;
+  width: 100%;
+  color: #ffffff;
 }
 
 .sched-card.is-next {
-  background: linear-gradient(135deg, var(--rm-navy-900) 0%, var(--rm-royal) 100%);
+  background: linear-gradient(145deg, rgba(29, 59, 139, 0.92), rgba(11, 23, 48, 0.96));
   color: #ffffff;
   border: 1.5px solid var(--rm-gold-bright);
   cursor: pointer;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
-  box-shadow: 0 6px 18px rgba(11, 23, 48, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  padding: 13px;
 }
 
 .sched-card.is-next:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(11, 23, 48, 0.28);
+  box-shadow: 0 12px 26px rgba(229, 190, 66, 0.22);
 }
 
 .sched-top {
@@ -1832,7 +1829,7 @@ body {
 
 .sched-comp {
   font-weight: 700;
-  color: var(--rm-royal);
+  color: #93c5fd;
 }
 
 .is-next .sched-comp {
@@ -1844,8 +1841,9 @@ body {
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #e2e8f0;
-  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
 }
 
 .is-next .sched-tag {
@@ -1854,35 +1852,37 @@ body {
 }
 
 .sched-opp {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
-  color: var(--rm-navy-900);
+  color: #ffffff;
 }
 
 .is-next .sched-opp {
   font-size: 15.5px;
   color: #ffffff;
+  margin-top: 2px;
 }
 
 .sched-meta {
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .is-next .sched-meta {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .sched-next-cta {
-  margin-top: 4px;
+  margin-top: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   background: linear-gradient(135deg, var(--rm-gold-bright), var(--rm-gold));
   color: var(--rm-navy-950);
   font-size: 12px;
   font-weight: 800;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-radius: 8px;
 }
 
@@ -2078,10 +2078,7 @@ body {
 
 /* ==================== 手机微信端自适应优化 ==================== */
 @media (max-width: 960px) {
-  .schedule-cards-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .hero-layout,
   .hero-bottom-grid,
   .highlights-layout,
   .lineup-ratings-grid,
@@ -2100,7 +2097,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .schedule-cards-row,
   .preview-score-box,
   .preview-info-grid {
     grid-template-columns: 1fr;
