@@ -514,6 +514,197 @@
         "result": "W"
       }
     ],
+    "competitions": [
+      {
+        "id": "laliga",
+        "type": "league",
+        "icon": "🏆",
+        "name": "西甲联赛",
+        "nameEn": "LaLiga 2026/27",
+        "statusBadge": "第 2 名 · 紧追榜首",
+        "statusTone": "royal",
+        "headlineStat": "43 分",
+        "record": "18战 14胜 1平 3负 · 进47失14 (+33)",
+        "progressLabel": "赛程进度：第 18 / 38 轮（47%）",
+        "progressPct": 47,
+        "note": "18轮仅丢14球高居西甲防守第1，落后榜首巴萨8分，领先第3马竞5分。",
+        "nextStep": "下轮：2027-01-03 23:15 主场 vs 赫塔费",
+        "table": [
+          {
+            "rank": 1,
+            "team": "巴塞罗那",
+            "played": 18,
+            "wdl": "17/0/1",
+            "gd": "+52",
+            "pts": 51,
+            "isRealMadrid": false
+          },
+          {
+            "rank": 2,
+            "team": "皇家马德里",
+            "played": 18,
+            "wdl": "14/1/3",
+            "gd": "+33",
+            "pts": 43,
+            "isRealMadrid": true
+          },
+          {
+            "rank": 3,
+            "team": "马德里竞技",
+            "played": 18,
+            "wdl": "12/2/4",
+            "gd": "+17",
+            "pts": 38,
+            "isRealMadrid": false
+          },
+          {
+            "rank": 4,
+            "team": "皇家贝蒂斯",
+            "played": 17,
+            "wdl": "10/4/3",
+            "gd": "+7",
+            "pts": 34,
+            "isRealMadrid": false
+          }
+        ]
+      },
+      {
+        "id": "ucl",
+        "type": "league",
+        "icon": "⭐",
+        "name": "欧洲冠军联赛",
+        "nameEn": "UEFA Champions League",
+        "statusBadge": "榜首 第 1 名 · 已直通16强",
+        "statusTone": "gold",
+        "headlineStat": "18 分",
+        "record": "6战 6胜 0平 0负 · 进22失10 (+12)",
+        "progressLabel": "联赛阶段：第 6 / 8 轮（75% · 锁定种子席位）",
+        "progressPct": 75,
+        "note": "36队单联赛阶段6战全胜领跑全欧，姆巴佩8球领跑欧冠射手榜，居莱尔4助。",
+        "nextStep": "下轮：2027-01-19/20 客场 vs 林茨 (LASK)",
+        "table": [
+          {
+            "rank": 1,
+            "team": "皇家马德里",
+            "played": 6,
+            "wdl": "6/0/0",
+            "gd": "+12",
+            "pts": 18,
+            "isRealMadrid": true
+          },
+          {
+            "rank": 2,
+            "team": "巴塞罗那",
+            "played": 6,
+            "wdl": "5/0/1",
+            "gd": "+10",
+            "pts": 15,
+            "isRealMadrid": false
+          },
+          {
+            "rank": 3,
+            "team": "巴黎圣日耳曼",
+            "played": 6,
+            "wdl": "4/2/0",
+            "gd": "+8",
+            "pts": 14,
+            "isRealMadrid": false
+          },
+          {
+            "rank": 5,
+            "team": "皇家贝蒂斯",
+            "played": 6,
+            "wdl": "4/1/1",
+            "gd": "+6",
+            "pts": 13,
+            "isRealMadrid": false
+          },
+          {
+            "rank": 9,
+            "team": "阿森纳",
+            "played": 6,
+            "wdl": "3/2/1",
+            "gd": "+4",
+            "pts": 11,
+            "isRealMadrid": false
+          }
+        ]
+      },
+      {
+        "id": "copa",
+        "type": "knockout",
+        "icon": "👑",
+        "name": "西班牙国王杯",
+        "nameEn": "Copa del Rey 2026/27",
+        "statusBadge": "已晋级 1/8 决赛（16强）",
+        "statusTone": "green",
+        "headlineStat": "16 强",
+        "record": "已战 1 场 1 胜 · 客场 3-1 击败皇家阿维拉",
+        "progressLabel": "淘汰赛进度：第 2 / 5 关（单场决胜负）",
+        "progressPct": 40,
+        "note": "上轮（12/18）邓弗里斯斩获皇马处子球，卡洛斯·埃斯皮与维尼修斯建功，3-1 顺利晋级。",
+        "nextStep": "1/8决赛：2027-01-07 04:00 客场 vs CE欧罗巴",
+        "stages": [
+          {
+            "label": "32强",
+            "state": "done",
+            "sub": "3-1胜阿维拉"
+          },
+          {
+            "label": "16强",
+            "state": "current",
+            "sub": "1/7 战欧罗巴"
+          },
+          {
+            "label": "8强",
+            "state": "pending",
+            "sub": "待定"
+          },
+          {
+            "label": "半决赛",
+            "state": "pending",
+            "sub": "两回合"
+          },
+          {
+            "label": "决赛",
+            "state": "pending",
+            "sub": "争冠"
+          }
+        ]
+      },
+      {
+        "id": "supercopa",
+        "type": "knockout",
+        "icon": "🥇",
+        "name": "西班牙超级杯",
+        "nameEn": "Supercopa de España 2027",
+        "statusBadge": "已入围四强 · 2月开战",
+        "statusTone": "gold",
+        "headlineStat": "半决赛",
+        "record": "举办地：土耳其伊斯坦布尔（2027年2月2日–6日）",
+        "progressLabel": "四强赛制：赢 2 场即可捧起 2027 年首冠",
+        "progressPct": 50,
+        "note": "皇马作为上季西甲亚军参赛，半决赛对阵国王杯冠军皇家社会；另一组半决赛为巴萨 vs 马竞。",
+        "nextStep": "半决赛：2027-02-03 vs 皇家社会（胜者 2/6 争冠）",
+        "stages": [
+          {
+            "label": "入围四强",
+            "state": "done",
+            "sub": "已获资格"
+          },
+          {
+            "label": "半决赛",
+            "state": "current",
+            "sub": "2/3 战皇社"
+          },
+          {
+            "label": "决赛",
+            "state": "pending",
+            "sub": "2/6 巴萨/马竞"
+          }
+        ]
+      }
+    ],
     "standings": {
       "laliga": {
         "title": "西甲积分榜 (第18轮 · 冬歇期)",

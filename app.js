@@ -566,7 +566,99 @@
       })
       .join("");
 
-    // 5. Club Status & Next Match Countdown
+    // 5. All-Competitions Season Progress & Standings (西甲 / 欧冠 / 国王杯 / 西超杯)
+    const compsEl = document.getElementById("competitionsGrid");
+    if (compsEl && Array.isArray(clubStatus.competitions)) {
+      compsEl.innerHTML = clubStatus.competitions
+        .map((c) => {
+          let detailHtml = "";
+          if (c.type === "league" && Array.isArray(c.table)) {
+            detailHtml = `
+              <div class="table-wrap">
+                <table class="standings-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>球队</th>
+                      <th>场</th>
+                      <th>胜/平/负</th>
+                      <th>净胜</th>
+                      <th>积分</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${c.table
+                      .map(
+                        (r) => `
+                      <tr class="${r.isRealMadrid ? "is-rm-row" : ""}">
+                        <td>${escapeHtml(r.rank)}</td>
+                        <td>${escapeHtml(r.team)}</td>
+                        <td>${escapeHtml(r.played)}</td>
+                        <td>${escapeHtml(r.wdl)}</td>
+                        <td>${escapeHtml(r.gd)}</td>
+                        <td>${escapeHtml(r.pts)}</td>
+                      </tr>
+                    `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          } else if (c.type === "knockout" && Array.isArray(c.stages)) {
+            detailHtml = `
+              <div class="comp-stages">
+                ${c.stages
+                  .map(
+                    (st) => `
+                  <div class="comp-stage-step state-${escapeHtml(st.state)}">
+                    <div class="stage-title">${st.state === "done" ? "✓ " : ""}${escapeHtml(st.label)}</div>
+                    <div class="stage-sub">${escapeHtml(st.sub)}</div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            `;
+          }
+
+          return `
+            <article class="comp-card">
+              <div style="display:grid;gap:10px;">
+                <div class="comp-card-top">
+                  <div>
+                    <div class="comp-title-row">
+                      <span class="comp-icon">${escapeHtml(c.icon)}</span>
+                      <h3 class="comp-name">${escapeHtml(c.name)}</h3>
+                    </div>
+                    <div class="comp-name-en">${escapeHtml(c.nameEn)}</div>
+                  </div>
+                  <div class="comp-stat-right">
+                    <div class="comp-headline-stat">${escapeHtml(c.headlineStat)}</div>
+                    <span class="comp-badge tone-${escapeHtml(c.statusTone || "royal")}">${escapeHtml(c.statusBadge)}</span>
+                  </div>
+                </div>
+
+                <div class="comp-record">${escapeHtml(c.record)}</div>
+
+                <div class="comp-progress-wrap">
+                  <div class="comp-progress-label">${escapeHtml(c.progressLabel)}</div>
+                  <div class="comp-progress-track">
+                    <div class="comp-progress-fill" style="width:${Number(c.progressPct) || 0}%"></div>
+                  </div>
+                </div>
+
+                ${detailHtml}
+                <p class="comp-note">${escapeHtml(c.note)}</p>
+              </div>
+              <div class="comp-next-step">⏭ ${escapeHtml(c.nextStep)}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // 5.5 Club Status & Next Match Countdown
     const nextFixture = (clubStatus.upcomingFixtures || [])[0];
     if (nextFixture) {
       const banner = document.getElementById("nextMatchBanner");
@@ -608,36 +700,6 @@
       clearInterval(window._rmCdTimer);
       window._rmCdTimer = setInterval(updateCountdown, 30000);
     }
-
-    // Standings
-    const laliga = clubStatus.standings.laliga;
-    document.getElementById("laligaTableTitle").textContent =
-      "🏆 " + laliga.title;
-    document.getElementById("laligaTableNote").textContent = laliga.note;
-    document.getElementById("laligaTableBody").innerHTML = (laliga.rows || [])
-      .map(
-        (r) => `
-      <tr class="${r.isRealMadrid ? "is-rm-row" : ""}">
-        <td>${escapeHtml(r.rank)}</td>
-        <td>${escapeHtml(r.team)}</td>
-        <td>${escapeHtml(r.played)}</td>
-        <td>${r.w}/${r.d}/${r.l}</td>
-        <td>${escapeHtml(r.gd)}</td>
-        <td>${escapeHtml(r.pts)}</td>
-      </tr>
-    `
-      )
-      .join("");
-
-    const ucl = clubStatus.standings.ucl;
-    document.getElementById("uclHighlightBox").innerHTML = `
-      <div class="ucl-highlight-top">
-        <strong>⭐ ${escapeHtml(ucl.title)}</strong>
-        <span class="ucl-rank-pill">第 ${escapeHtml(ucl.rank)} 名 · ${escapeHtml(ucl.points)} 分</span>
-      </div>
-      <div style="font-size:13px;font-weight:700;">战绩：${escapeHtml(ucl.record)} · ${escapeHtml(ucl.goals)}</div>
-      <p class="ucl-highlight-note">${escapeHtml(ucl.note)}</p>
-    `;
 
     // Team Leaders & Fixtures
     document.getElementById("teamLeadersList").innerHTML = (

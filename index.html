@@ -50,7 +50,8 @@
         <a href="#highlights" class="nav-pill">小周侃球&amp;集锦</a>
         <a href="#ratings-lineup" class="nav-pill">球员评分&amp;阵容</a>
         <a href="#photos-stats" class="nav-pill">现场图&amp;技术统计</a>
-        <a href="#club-status" class="nav-pill">积分榜&amp;常规动态</a>
+        <a href="#competitions-overview" class="nav-pill">四线积分&amp;进度</a>
+        <a href="#club-status" class="nav-pill">常规动态</a>
         <a href="#latest-news" class="nav-pill">最新新闻</a>
       </div>
     </nav>
@@ -253,46 +254,36 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 球队平时俱乐部常规情况 ==================== -->
-    <section id="club-status" class="section-block section-alt">
+    <!-- ==================== 5. 本赛季四线赛事积分与进度 + 俱乐部常规情况 ==================== -->
+    <section id="competitions-overview" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">ALL COMPETITIONS · 2026/27</span>
+            <h2 class="section-title">🏆 皇马本赛季各线赛事积分与争冠进度</h2>
+          </div>
+          <p class="section-desc">一站掌握皇马本赛季参加的全部 4 项赛事（西甲、欧冠、国王杯、西超杯）实时积分排名与淘汰赛晋级进度。</p>
+        </div>
+
+        <!-- 四线赛事卡片网格 -->
+        <div class="competitions-grid" id="competitionsGrid"></div>
+      </div>
+    </section>
+
+    <section id="club-status" class="section-block">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="section-tag">CLUB REGULAR PULSE</span>
             <h2 class="section-title">皇马俱乐部日常常规动态</h2>
           </div>
-          <p class="section-desc">涵盖下一场比赛倒计时、西甲与欧冠双线积分形势、队内赛季数据王及伤病复出时间表。</p>
+          <p class="section-desc">涵盖下一场比赛倒计时、队内赛季数据王、接下来赛程日历及医疗室伤病复出时间表。</p>
         </div>
 
         <!-- 下一场比赛预告 & 倒计时横幅 -->
         <div class="next-match-banner" id="nextMatchBanner"></div>
 
-        <div class="club-grid-3">
-          <!-- 西甲 & 欧冠双线积分榜 -->
-          <div class="panel-card">
-            <div class="panel-card-header">
-              <h3 id="laligaTableTitle">🏆 西甲积分榜</h3>
-            </div>
-            <p class="panel-subnote" id="laligaTableNote"></p>
-            <div class="table-wrap">
-              <table class="standings-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>球队</th>
-                    <th>场</th>
-                    <th>胜/平/负</th>
-                    <th>净胜</th>
-                    <th>积分</th>
-                  </tr>
-                </thead>
-                <tbody id="laligaTableBody"></tbody>
-              </table>
-            </div>
-
-            <div class="ucl-highlight-box" id="uclHighlightBox"></div>
-          </div>
-
+        <div class="club-grid-2">
           <!-- 队内数据王 + 近期赛程表 -->
           <div class="panel-card">
             <div class="panel-card-header">
@@ -317,7 +308,7 @@
     </section>
 
     <!-- ==================== 6. 皇马最新新闻 ==================== -->
-    <section id="latest-news" class="section-block">
+    <section id="latest-news" class="section-block section-alt">
       <div class="container">
         <div class="section-header">
           <div>
