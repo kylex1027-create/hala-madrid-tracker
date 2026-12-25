@@ -82,10 +82,12 @@ body {
   color: inherit;
 }
 
-.brand-crest svg {
-  width: 38px;
-  height: 38px;
+.brand-crest img {
+  height: 40px;
+  width: auto;
   display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
 .brand-text {
@@ -256,10 +258,18 @@ body {
 }
 
 .rm-avatar {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.96);
   color: var(--rm-navy-900);
   border-color: var(--rm-gold-bright);
   box-shadow: 0 0 18px rgba(229, 190, 66, 0.35);
+  padding: 5px;
+}
+
+.rm-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .team-name {

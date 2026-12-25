@@ -91,8 +91,15 @@
     homeBadge.classList.toggle("rm-avatar", !!lastMatch.isRealMadridHome);
     awayBadge.classList.toggle("rm-avatar", !lastMatch.isRealMadridHome);
 
-    homeBadge.textContent = home.shortName;
-    awayBadge.textContent = away.shortName;
+    const rmCrestHtml =
+      '<img src="assets/images/real-madrid-crest.svg" alt="皇家马德里" class="rm-crest-img" />';
+    if (lastMatch.isRealMadridHome) {
+      homeBadge.innerHTML = rmCrestHtml;
+      awayBadge.textContent = away.shortName;
+    } else {
+      homeBadge.textContent = home.shortName;
+      awayBadge.innerHTML = rmCrestHtml;
+    }
     document.getElementById("homeTeamName").textContent = home.name;
     document.getElementById("awayTeamName").textContent = away.name;
     document.getElementById("homeTeamMeta").textContent =
