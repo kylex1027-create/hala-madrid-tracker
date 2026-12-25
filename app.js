@@ -170,6 +170,148 @@
       )
       .join("");
 
+    // 1.5 Homepage Upcoming Schedule Strip + Next Match Preview Modal
+    const fixtures = clubStatus.upcomingFixtures || [];
+    const preview = clubStatus.nextMatchPreview || null;
+    const homeScheduleEl = document.getElementById("homeScheduleStrip");
+
+    function openPreviewModal() {
+      if (!preview) return;
+      const modal = document.getElementById("previewModal");
+      document.getElementById("previewCompBadge").textContent =
+        preview.competition || "下一场赛前前瞻预测";
+      document.getElementById("previewModalTitle").textContent =
+        preview.matchTitle || "皇马下一场比赛前瞻";
+      document.getElementById("previewMetaLine").textContent =
+        `${preview.kickoffBeijing || ""} · ${preview.venue || ""}`;
+
+      const wp = preview.winProb || { rmWin: 70, draw: 20, oppWin: 10 };
+      const bodyEl = document.getElementById("previewModalBody");
+      bodyEl.innerHTML = `
+        <p class="preview-headline">🔮 ${escapeHtml(preview.headline)}</p>
+
+        <div class="preview-score-box">
+          <div class="pred-score-main">
+            <span class="pred-label">赛前比分预测</span>
+            <div class="pred-score-val">${escapeHtml(preview.predictedScore)}</div>
+            <span class="pred-alt">${escapeHtml(preview.altScore || "")} · ${escapeHtml(preview.confidence || "")}</span>
+          </div>
+          <div>
+            <div class="prob-labels">
+              <span style="color:var(--rm-royal);">皇马胜 ${wp.rmWin}%</span>
+              <span style="color:var(--text-muted);">平 ${wp.draw}%</span>
+              <span style="color:var(--text-muted);">对手胜 ${wp.oppWin}%</span>
+            </div>
+            <div class="prob-bar">
+              <div class="prob-rm" style="width:${wp.rmWin}%"></div>
+              <div class="prob-draw" style="width:${wp.draw}%"></div>
+              <div class="prob-opp" style="width:${wp.oppWin}%"></div>
+            </div>
+            <div class="pred-alt">基于主客场战力、12月状态走势与历史交锋综合评估</div>
+          </div>
+        </div>
+
+        <div class="preview-info-grid">
+          <div class="preview-info-card">
+            <h4 class="preview-section-title">⚔️ 对手近况</h4>
+            <div>${escapeHtml(preview.opponentProfile)}</div>
+          </div>
+          <div class="preview-info-card">
+            <h4 class="preview-section-title">📜 历史交锋</h4>
+            <div>${escapeHtml(preview.h2hSummary)}</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="preview-section-title">🎯 本场三大胜负手看点</h4>
+          <div class="preview-factors">
+            ${(preview.keyFactors || [])
+              .map(
+                (kf) => `
+              <div class="preview-factor-item">
+                <strong>${escapeHtml(kf.title)}</strong>
+                <span>${escapeHtml(kf.detail)}</span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        ${
+          preview.predictedLineup
+            ? `
+          <div>
+            <h4 class="preview-section-title">📋 皇马预计首发（${escapeHtml(preview.predictedLineup.formation)}）</h4>
+            <div class="preview-xi-chips">
+              ${(preview.predictedLineup.players || [])
+                .map((pl) => `<span class="xi-chip">${escapeHtml(pl)}</span>`)
+                .join("")}
+            </div>
+          </div>
+        `
+            : ""
+        }
+
+        <button type="button" class="btn-primary-gold" id="btnSharePreview">
+          📋 复制本场前瞻预测发微信
+        </button>
+      `;
+
+      const btnSharePreview = document.getElementById("btnSharePreview");
+      if (btnSharePreview) {
+        btnSharePreview.onclick = () => {
+          const text = `${preview.shareNote || preview.headline}\n👉 查看完整前瞻与皇马动态：${window.location.href}`;
+          copyText(text, "已复制下一场前瞻预测与链接！快去微信粘贴分享吧 ⚽");
+        };
+      }
+      modal.hidden = false;
+    }
+
+    if (homeScheduleEl && fixtures.length) {
+      homeScheduleEl.innerHTML = fixtures
+        .slice(0, 4)
+        .map((f, idx) => {
+          const isNext = idx === 0;
+          if (isNext) {
+            return `
+              <button type="button" class="sched-card is-next" id="btnHomeNextPreview">
+                <div>
+                  <div class="sched-top">
+                    <span class="sched-comp">下一场 · ${escapeHtml(f.comp)}</span>
+                    <span class="sched-tag">${escapeHtml(f.tag)}</span>
+                  </div>
+                  <div class="sched-opp">皇家马德里 vs ${escapeHtml(f.opponent)}</div>
+                  <div class="sched-meta">${escapeHtml(f.dateDisplay)} · ${escapeHtml(f.venue)}</div>
+                </div>
+                <div class="sched-next-cta">
+                  <span>🔮 查看赛前前瞻预测</span>
+                  <span id="homeNextCd">点此展开 ↗</span>
+                </div>
+              </button>
+            `;
+          }
+          return `
+            <div class="sched-card">
+              <div>
+                <div class="sched-top">
+                  <span class="sched-comp">${escapeHtml(f.comp)}</span>
+                  <span class="sched-tag">${escapeHtml(f.tag)}</span>
+                </div>
+                <div class="sched-opp">vs ${escapeHtml(f.opponent)}</div>
+              </div>
+              <div class="sched-meta">${escapeHtml(f.dateDisplay)} · ${escapeHtml(f.venue)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const nextBtn = document.getElementById("btnHomeNextPreview");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", openPreviewModal);
+      }
+    }
+
     // 2. Video Highlights (小周侃球 primary + 天蓝足球 + 硬核足球)
     const hlList = lastMatch.highlights || [];
     const primaryHl = hlList.find((h) => h.isPrimary) || hlList[0];
@@ -428,11 +570,12 @@
     const nextFixture = (clubStatus.upcomingFixtures || [])[0];
     if (nextFixture) {
       const banner = document.getElementById("nextMatchBanner");
+      banner.classList.toggle("is-clickable", !!preview);
       banner.innerHTML = `
         <div class="next-match-info">
           <span class="badge-gold">下一场焦点战预告 · ${escapeHtml(nextFixture.tag)}</span>
           <h3>皇家马德里 vs ${escapeHtml(nextFixture.opponent)}</h3>
-          <div class="next-match-meta">${escapeHtml(nextFixture.dateDisplay)} · ${escapeHtml(nextFixture.comp)} · ${escapeHtml(nextFixture.venue)}</div>
+          <div class="next-match-meta">${escapeHtml(nextFixture.dateDisplay)} · ${escapeHtml(nextFixture.comp)} · ${escapeHtml(nextFixture.venue)}${preview ? " · 点击查看赛前前瞻预测 🔮" : ""}</div>
         </div>
         <div class="countdown-boxes" id="countdownBoxes">
           <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit">天</span></div>
@@ -440,6 +583,9 @@
           <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-unit">分钟</span></div>
         </div>
       `;
+      if (preview) {
+        banner.onclick = openPreviewModal;
+      }
 
       const updateCountdown = () => {
         const target = new Date(nextFixture.dateISO).getTime();
@@ -448,10 +594,15 @@
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
         const dEl = document.getElementById("cdDays");
-        if (!dEl) return;
-        dEl.textContent = String(d);
-        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
-        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        if (dEl) {
+          dEl.textContent = String(d);
+          document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+          document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        }
+        const homeCd = document.getElementById("homeNextCd");
+        if (homeCd) {
+          homeCd.textContent = diff > 0 ? `距开赛 ${d}天${h}时 ↗` : "赛前前瞻 ↗";
+        }
       };
       updateCountdown();
       clearInterval(window._rmCdTimer);
@@ -586,6 +737,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     const shareModal = document.getElementById("shareModal");
     const photoModal = document.getElementById("photoModal");
+    const previewModal = document.getElementById("previewModal");
 
     document.getElementById("btnCloseModal").addEventListener("click", () => {
       shareModal.hidden = true;
@@ -593,7 +745,10 @@
     document.getElementById("btnClosePhoto").addEventListener("click", () => {
       photoModal.hidden = true;
     });
-    [shareModal, photoModal].forEach((m) => {
+    document.getElementById("btnClosePreview").addEventListener("click", () => {
+      previewModal.hidden = true;
+    });
+    [shareModal, photoModal, previewModal].forEach((m) => {
       m.addEventListener("click", (e) => {
         if (e.target === m) m.hidden = true;
       });

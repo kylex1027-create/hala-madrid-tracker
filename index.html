@@ -46,6 +46,7 @@
     <nav class="quick-nav" aria-label="页面章节快捷跳转">
       <div class="container quick-nav-inner">
         <a href="#last-match" class="nav-pill active">本场比分&amp;进球</a>
+        <a href="#upcoming-schedule" class="nav-pill">后续赛程&amp;前瞻</a>
         <a href="#highlights" class="nav-pill">小周侃球&amp;集锦</a>
         <a href="#ratings-lineup" class="nav-pill">球员评分&amp;阵容</a>
         <a href="#photos-stats" class="nav-pill">现场图&amp;技术统计</a>
@@ -119,6 +120,22 @@
               <div class="form-pills" id="recentFormPills"></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.5 首页小栏目：皇马后续赛程 & 下一场前瞻入口 ==================== -->
+    <section id="upcoming-schedule" class="home-schedule-section">
+      <div class="container">
+        <div class="home-schedule-box">
+          <div class="home-schedule-header">
+            <div class="home-schedule-title-wrap">
+              <span class="home-schedule-kicker">UPCOMING</span>
+              <h2 class="home-schedule-title">📅 皇马后续赛程信息</h2>
+            </div>
+            <span class="home-schedule-hint">点击「下一场比赛」查看完整赛前前瞻与比分预测 🔮</span>
+          </div>
+          <div class="schedule-cards-row" id="homeScheduleStrip"></div>
         </div>
       </div>
     </section>
@@ -353,6 +370,21 @@
         <strong id="photoModalTitle"></strong>
         <p id="photoModalDesc"></p>
       </div>
+    </div>
+  </div>
+
+  <!-- 下一场比赛前瞻预测弹窗 -->
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal-dialog preview-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+      <div class="preview-modal-top">
+        <div>
+          <span class="badge-gold" id="previewCompBadge">下一场赛前前瞻预测</span>
+          <h3 id="previewModalTitle">皇家马德里 vs 赫塔费</h3>
+          <div class="preview-submeta" id="previewMetaLine">--</div>
+        </div>
+        <button type="button" class="modal-close preview-close" id="btnClosePreview" aria-label="关闭前瞻">✕</button>
+      </div>
+      <div class="preview-modal-body" id="previewModalBody"></div>
     </div>
   </div>
 
