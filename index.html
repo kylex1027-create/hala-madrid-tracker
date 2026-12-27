@@ -408,6 +408,21 @@
     </div>
   </div>
 
+  <!-- 新闻资讯全文阅读弹窗 -->
+  <div class="modal-backdrop" id="newsModal" hidden>
+    <div class="modal-dialog preview-modal-dialog news-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+      <div class="preview-modal-top">
+        <div>
+          <span class="badge-gold" id="newsModalTag">皇马资讯详情</span>
+          <h3 id="newsModalTitle">资讯标题</h3>
+          <div class="preview-submeta" id="newsModalMeta">--</div>
+        </div>
+        <button type="button" class="modal-close preview-close" id="btnCloseNews" aria-label="关闭资讯详情">✕</button>
+      </div>
+      <div class="preview-modal-body" id="newsModalBody"></div>
+    </div>
+  </div>
+
   <!-- 轻提示 Toast -->
   <div class="toast" id="toastMsg" role="status" aria-live="polite" hidden></div>
 

@@ -333,7 +333,7 @@
               </div>
               <span class="hl-badge">${escapeHtml(h.badge)}</span>
             </div>
-            <h3 class="hl-title">${escapeHtml(h.title)}</h3>
+            <h3 class="hl-title"><a href="${escapeHtml(h.douyinVideoSearchUrl || h.douyinUserUrl || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)}</a></h3>
             <p class="hl-desc">${escapeHtml(h.desc)}</p>
             ${h.profileNote ? `<p class="hl-style-tag" style="margin:-8px 0 14px;">📌 ${escapeHtml(h.profileNote)}</p>` : ""}
           </div>
@@ -753,24 +753,96 @@
       )
       .join("");
 
-    // 6. News
-    document.getElementById("latestNewsGrid").innerHTML = (
-      clubStatus.latestNews || []
-    )
-      .map(
-        (n) => `
-      <article class="news-card">
-        <div class="news-meta">
-          <span class="news-tag">${escapeHtml(n.tag)}</span>
-          <span class="news-date">${escapeHtml(n.date)}</span>
-          <span class="news-source">· ${escapeHtml(n.source)}</span>
+    // 6. News (clickable cards & titles -> full article modal with extended content + source link)
+    const newsList = clubStatus.latestNews || [];
+    function openNewsModal(n) {
+      if (!n) return;
+      const modal = document.getElementById("newsModal");
+      if (!modal) return;
+      document.getElementById("newsModalTag").textContent = n.tag || "皇马资讯详情";
+      document.getElementById("newsModalTitle").textContent = n.title || "";
+      document.getElementById("newsModalMeta").textContent =
+        `${n.date || ""} · 来源：${n.source || "皇马动态追踪站"}`;
+
+      const paragraphs =
+        Array.isArray(n.detailParagraphs) && n.detailParagraphs.length
+          ? n.detailParagraphs
+          : [n.summary || ""];
+      const keyPoints = Array.isArray(n.keyPoints) ? n.keyPoints : [];
+      const fallbackSearch =
+        "https://www.google.com/search?q=" +
+        encodeURIComponent("Real Madrid " + (n.title || ""));
+      const extUrl = n.sourceUrl || fallbackSearch;
+
+      const bodyEl = document.getElementById("newsModalBody");
+      bodyEl.innerHTML = `
+        <p class="news-detail-lead">${escapeHtml(n.summary || "")}</p>
+        <div class="news-detail-paragraphs">
+          ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
         </div>
-        <h3 class="news-title">${escapeHtml(n.title)}</h3>
-        <p class="news-summary">${escapeHtml(n.summary)}</p>
+        ${
+          keyPoints.length
+            ? `
+          <div class="news-keypoints-box">
+            <h4>📌 核心看点与后续影响</h4>
+            <ul class="news-keypoints-list">
+              ${keyPoints.map((kp) => `<li>${escapeHtml(kp)}</li>`).join("")}
+            </ul>
+          </div>
+        `
+            : ""
+        }
+        <div class="news-modal-actions">
+          <a class="btn-source-link" href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer">
+            🔗 查看相关权威报道 ↗
+          </a>
+          <button type="button" class="btn-primary-gold" id="btnShareNewsDetail">
+            📋 复制资讯摘要发微信
+          </button>
+        </div>
+      `;
+
+      const shareBtn = document.getElementById("btnShareNewsDetail");
+      if (shareBtn) {
+        shareBtn.onclick = () => {
+          const text = `📰 【皇马资讯】${n.title}\n${n.summary}\n👉 查看完整内容与更多皇马动态：${window.location.href}`;
+          copyText(text, "已复制资讯摘要与链接！快去微信粘贴分享吧 ⚽");
+        };
+      }
+      modal.hidden = false;
+    }
+
+    const newsGridEl = document.getElementById("latestNewsGrid");
+    newsGridEl.innerHTML = newsList
+      .map(
+        (n, idx) => `
+      <article class="news-card" data-news-idx="${idx}">
+        <div>
+          <div class="news-meta">
+            <span class="news-tag">${escapeHtml(n.tag)}</span>
+            <span class="news-date">${escapeHtml(n.date)}</span>
+            <span class="news-source">· ${escapeHtml(n.source)}</span>
+          </div>
+          <h3 class="news-title">
+            <button type="button" class="news-title-btn" data-news-idx="${idx}">${escapeHtml(n.title)}</button>
+          </h3>
+          <p class="news-summary">${escapeHtml(n.summary)}</p>
+        </div>
+        <div class="news-card-footer">
+          <span class="news-read-more">阅读完整详情 &amp; 后续分析 →</span>
+          <span>${Array.isArray(n.detailParagraphs) ? n.detailParagraphs.length + "段详解" : "详情"}</span>
+        </div>
       </article>
     `
       )
       .join("");
+
+    newsGridEl.querySelectorAll(".news-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.getAttribute("data-news-idx"));
+        openNewsModal(newsList[idx]);
+      });
+    });
 
     // 7. Classic Videos Archive
     const classicGrid = document.getElementById("classicVideosGrid");
@@ -785,7 +857,7 @@
               <span class="classic-tag">${escapeHtml(v.tag || "经典回顾")}</span>
               <span class="classic-era">${escapeHtml(v.era || "")}</span>
             </div>
-            <h3 class="classic-title">${escapeHtml(v.title)}</h3>
+            <h3 class="classic-title"><a href="${escapeHtml(v.douyinUrl || v.bilibiliUrl || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a></h3>
             <p class="classic-desc">${escapeHtml(v.desc)}</p>
           </div>
           <div class="classic-actions">
@@ -935,6 +1007,7 @@
     const shareModal = document.getElementById("shareModal");
     const photoModal = document.getElementById("photoModal");
     const previewModal = document.getElementById("previewModal");
+    const newsModal = document.getElementById("newsModal");
 
     document.getElementById("btnCloseModal").addEventListener("click", () => {
       shareModal.hidden = true;
@@ -945,7 +1018,13 @@
     document.getElementById("btnClosePreview").addEventListener("click", () => {
       previewModal.hidden = true;
     });
-    [shareModal, photoModal, previewModal].forEach((m) => {
+    if (document.getElementById("btnCloseNews")) {
+      document.getElementById("btnCloseNews").addEventListener("click", () => {
+        newsModal.hidden = true;
+      });
+    }
+    [shareModal, photoModal, previewModal, newsModal].forEach((m) => {
+      if (!m) return;
       m.addEventListener("click", (e) => {
         if (e.target === m) m.hidden = true;
       });
