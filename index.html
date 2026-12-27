@@ -44,22 +44,40 @@
 
     <!-- 快捷锚点导航条 -->
     <nav class="quick-nav" aria-label="页面章节快捷跳转">
-      <div class="container quick-nav-inner">
-        <a href="#last-match" class="nav-pill active">本场比分&amp;进球</a>
-        <a href="#upcoming-schedule" class="nav-pill">后续赛程&amp;前瞻</a>
-        <a href="#highlights" class="nav-pill">小周侃球&amp;集锦</a>
-        <a href="#ratings-lineup" class="nav-pill">球员评分&amp;阵容</a>
-        <a href="#photos-stats" class="nav-pill">现场图&amp;技术统计</a>
-        <a href="#competitions-overview" class="nav-pill">四线积分&amp;进度</a>
-        <a href="#club-status" class="nav-pill">常规动态</a>
-        <a href="#latest-news" class="nav-pill">最新新闻</a>
+      <div class="container quick-nav-inner" id="quickNavInner">
+        <a href="#last-match" data-sec="last-match" class="nav-pill active">本场比分&amp;进球</a>
+        <a href="#upcoming-schedule" data-sec="last-match" class="nav-pill">后续赛程&amp;前瞻</a>
+        <a href="#highlights" data-sec="highlights" class="nav-pill">小周侃球&amp;集锦</a>
+        <a href="#ratings-lineup" data-sec="ratings-lineup" class="nav-pill">球员评分&amp;阵容</a>
+        <a href="#photos-stats" data-sec="photos-stats" class="nav-pill">现场图&amp;技术统计</a>
+        <a href="#competitions-overview" data-sec="competitions-overview" class="nav-pill">四线积分&amp;进度</a>
+        <a href="#club-status" data-sec="club-status" class="nav-pill">常规动态</a>
+        <a href="#latest-news" data-sec="latest-news" class="nav-pill">最新新闻</a>
+        <a href="#classic-videos" data-sec="classic-videos" class="nav-pill">历史经典集锦</a>
       </div>
     </nav>
   </header>
 
   <main id="top" class="main-content">
-    <!-- ==================== 1. 最核心板块：皇马上一场比赛状态 ==================== -->
+    <!-- 页面智能排序状态提示条（新比赛置顶 / 休赛期常规内容置顶） -->
+    <div id="modeBannerStrip" class="mode-banner-strip" hidden>
+      <div class="container mode-banner-inner">
+        <div class="mode-banner-left">
+          <span class="mode-pill" id="modeBadgeText">日常动态优先</span>
+          <span class="mode-banner-note" id="modeBannerNote"></span>
+        </div>
+        <button type="button" class="btn-mode-toggle" id="btnToggleDisplayMode">切换到上一场战报优先</button>
+      </div>
+    </div>
+
+    <!-- ==================== 1. 上一场比赛状态 ==================== -->
     <section id="last-match" class="hero-section">
+      <div class="container">
+        <div id="matchArchiveBanner" class="match-archive-banner" hidden>
+          <span>⏮ 上一场比赛战报回顾</span>
+          <span class="match-archive-sub">暂无新赛果，常规新闻与俱乐部动态已自动置顶</span>
+        </div>
+      </div>
       <div class="container hero-layout">
         <div class="hero-card">
           <div class="hero-meta-row">
@@ -321,13 +339,28 @@
         <div class="news-grid" id="latestNewsGrid"></div>
       </div>
     </section>
+
+    <!-- ==================== 7. 皇马历史精彩视频集锦推荐 ==================== -->
+    <section id="classic-videos" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">CLASSIC HIGHLIGHTS &amp; ARCHIVE</span>
+            <h2 class="section-title">🎬 皇马历史精彩视频集锦推荐</h2>
+          </div>
+          <p class="section-desc">无比赛日重温伯纳乌史诗名场面与赛季高燃瞬间，支持抖音 / B站直达或一键复制关键词观看。</p>
+        </div>
+
+        <div class="classic-videos-grid" id="classicVideosGrid"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <strong>HALA MADRID Y NADA MÁS · 皇马动态追踪站</strong>
-        <p>赛后次日早上 09:00 自动更新最新战报并通过飞书机器人推送 · 适配 Chrome 桌面收藏与微信移动端分享</p>
+        <p>每 8 小时自动刷新球队动态 · 新比赛结束后置顶战报并即时同步推送至飞书与个人微信</p>
       </div>
       <button type="button" class="btn-outline-light" id="btnFooterShare">一键复制战报分享</button>
     </div>

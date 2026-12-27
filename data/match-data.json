@@ -4,7 +4,9 @@
     "clubNameEn": "Real Madrid CF",
     "season": "2026/27 赛季",
     "coach": "何塞·穆里尼奥 (José Mourinho)",
-    "updatedAt": "2026-12-27 09:00 (北京时间)",
+    "updatedAt": "2026-12-27 14:10 (北京时间)",
+    "displayMode": "club",
+    "modeNote": "当前暂无新赛果（冬歇期备战中），已自动将最新新闻、球队动态、四线积分与历史精彩集锦置顶，上一场战报已后置。",
     "postMatchTag": "2026 年度收官战 · 客场完胜零封",
     "shareSummary": "⚽ 皇马最新战报：拉科鲁尼亚 0-3 皇家马德里！姆巴佩2球1助独造3球、贝林厄姆远射锁定胜局、居莱尔抢断助攻、库尔图瓦7次神扑零封！点开看《小周侃球》解说集锦、全场球员评分与最新积分榜"
   },
@@ -920,6 +922,44 @@
         "title": "皇马夏窗重点考察于帕梅卡诺，恩德里克决定冬窗留队",
         "summary": "随着吕迪格合同明夏到期，皇马已将拜仁中卫于帕梅卡诺及施洛特贝克列入2027夏窗防线重点考察名单；锋线方面，恩德里克决定本赛季留守伯纳乌竞争时间，俱乐部与穆里尼奥也继续力挺维尼修斯。",
         "source": "Madrid Universal / GE Globo"
+      }
+    ],
+    "classicVideos": [
+      {
+        "tag": "欧冠史诗奇迹",
+        "era": "2021/22 赛季 · 伯纳乌之夜",
+        "title": "皇马欧冠三连逆转合集：巴黎、切尔西、曼城 90 分钟绝命翻盘",
+        "desc": "从本泽马 17 分钟戴帽淘汰大巴黎，到罗德里戈 89-91 分钟连入两球绝平曼城，重温欧冠历史上最具戏剧张力的夺冠征程。",
+        "searchKeyword": "皇马 2022 欧冠 逆转 曼城 集锦",
+        "douyinUrl": "https://www.douyin.com/search/%E7%9A%87%E9%A9%AC%202022%20%E6%AC%A7%E5%86%A0%20%E9%80%86%E8%BD%AC%20%E6%9B%BC%E5%9F%8E%20%E9%9B%86%E9%94%A6?type=video",
+        "bilibiliUrl": "https://search.bilibili.com/all?keyword=%E7%9A%87%E9%A9%AC%202022%20%E6%AC%A7%E5%86%A0%20%E9%80%86%E8%BD%AC%20%E9%9B%86%E9%94%A6"
+      },
+      {
+        "tag": "第十冠传奇",
+        "era": "2013/14 赛季 · 里斯本光明球场",
+        "title": "拉莫斯 92:48 头球绝平马竞！皇马加时 4-1 捧起第十座欧冠（La Décima）",
+        "desc": "莫德里奇角球精准制导，拉莫斯补时读秒力压群雄头球破门，开启皇马五年四夺欧冠的白色王朝。",
+        "searchKeyword": "皇马 拉莫斯 9248 欧冠决赛 集锦",
+        "douyinUrl": "https://www.douyin.com/search/%E7%9A%87%E9%A9%AC%20%E6%8B%89%E8%8E%AB%E6%96%AF%209248%20%E6%AC%A7%E5%86%A0%E5%86%B3%E8%B5%9B%20%E9%9B%86%E9%94%A6?type=video",
+        "bilibiliUrl": "https://search.bilibili.com/all?keyword=%E7%9A%87%E9%A9%AC%20%E6%8B%89%E8%8E%AB%E6%96%AF%209248%20%E6%AC%A7%E5%86%A0%E5%86%B3%E8%B5%9B"
+      },
+      {
+        "tag": "倒钩名场面",
+        "era": "2017/18 赛季 · 欧冠三连冠",
+        "title": "C罗客场惊天倒钩征服尤文主场 + 贝尔基辅决赛凌空倒钩制胜",
+        "desc": "同一赛季欧冠诞生两粒载入史册的惊世倒钩，银河战舰史无前例完成改制后欧冠三连冠伟业。",
+        "searchKeyword": "皇马 C罗 贝尔 欧冠 倒钩 集锦",
+        "douyinUrl": "https://www.douyin.com/search/%E7%9A%87%E9%A9%AC%20C%E7%BD%97%20%E8%B4%9D%E5%B0%94%20%E6%AC%A7%E5%86%A0%20%E5%80%92%E9%92%A9%20%E9%9B%86%E9%94%A6?type=video",
+        "bilibiliUrl": "https://search.bilibili.com/all?keyword=%E7%9A%87%E9%A9%AC%20C%E7%BD%97%20%E8%B4%9D%E5%B0%94%20%E6%AC%A7%E5%86%A0%20%E5%80%92%E9%92%A9"
+      },
+      {
+        "tag": "本季高燃回顾",
+        "era": "2026/27 赛季 · 欧冠 6 连胜",
+        "title": "本赛季欧冠客场 4-2 力克阿森纳 + 12 月 6 战轰 20 球高燃进球集锦",
+        "desc": "重温皇马 12 月 5 胜 1 平不败狂潮，姆巴佩、贝林厄姆与居莱尔前场三叉戟连线全面爆发。",
+        "searchKeyword": "皇马 阿森纳 4-2 欧冠 集锦",
+        "douyinUrl": "https://www.douyin.com/search/%E7%9A%87%E9%A9%AC%20%E9%98%BF%E6%A3%AE%E7%BA%B3%20%E6%AC%A7%E5%86%A0%20%E9%9B%86%E9%94%A6?type=video",
+        "bilibiliUrl": "https://search.bilibili.com/all?keyword=%E7%9A%87%E9%A9%AC%20%E9%98%BF%E6%A3%AE%E7%BA%B3%20%E6%AC%A7%E5%86%A0%20%E9%9B%86%E9%94%A6"
       }
     ]
   }

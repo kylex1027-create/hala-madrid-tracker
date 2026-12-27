@@ -772,6 +772,141 @@
       )
       .join("");
 
+    // 7. Classic Videos Archive
+    const classicGrid = document.getElementById("classicVideosGrid");
+    if (classicGrid) {
+      const classicList = clubStatus.classicVideos || [];
+      classicGrid.innerHTML = classicList
+        .map(
+          (v) => `
+        <article class="classic-video-card">
+          <div>
+            <div class="classic-top">
+              <span class="classic-tag">${escapeHtml(v.tag || "经典回顾")}</span>
+              <span class="classic-era">${escapeHtml(v.era || "")}</span>
+            </div>
+            <h3 class="classic-title">${escapeHtml(v.title)}</h3>
+            <p class="classic-desc">${escapeHtml(v.desc)}</p>
+          </div>
+          <div class="classic-actions">
+            ${
+              v.douyinUrl
+                ? `<a class="btn-douyin" href="${escapeHtml(v.douyinUrl)}" target="_blank" rel="noopener noreferrer">▶ 抖音看集锦</a>`
+                : ""
+            }
+            ${
+              v.bilibiliUrl
+                ? `<a class="btn-bili" href="${escapeHtml(v.bilibiliUrl)}" target="_blank" rel="noopener noreferrer">📺 B站看高清</a>`
+                : ""
+            }
+            ${
+              v.searchKeyword
+                ? `<button type="button" class="btn-copy-kw" data-kw="${escapeHtml(v.searchKeyword)}">📋 复制搜索词</button>`
+                : ""
+            }
+          </div>
+        </article>
+      `
+        )
+        .join("");
+
+      classicGrid.querySelectorAll(".btn-copy-kw").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kw = btn.getAttribute("data-kw") || "";
+          copyText(kw, `已复制「${kw}」，打开抖音或 B站 粘贴即可观看！`);
+        });
+      });
+    }
+
+    // 8. Dynamic Homepage Ordering (match-first vs club-first)
+    const CLUB_ORDER = [
+      "latest-news",
+      "club-status",
+      "competitions-overview",
+      "classic-videos",
+      "last-match",
+      "highlights",
+      "ratings-lineup",
+      "photos-stats",
+    ];
+    const MATCH_ORDER = [
+      "last-match",
+      "highlights",
+      "ratings-lineup",
+      "photos-stats",
+      "competitions-overview",
+      "club-status",
+      "latest-news",
+      "classic-videos",
+    ];
+
+    function applyDisplayMode(mode) {
+      const isClub = mode === "club";
+      const order = isClub ? CLUB_ORDER : MATCH_ORDER;
+      const mainEl = document.getElementById("top");
+      if (mainEl) {
+        let nonHeroIdx = 0;
+        order.forEach((secId) => {
+          const sec = document.getElementById(secId);
+          if (!sec) return;
+          mainEl.appendChild(sec);
+          if (!sec.classList.contains("hero-section")) {
+            sec.classList.toggle("section-alt", nonHeroIdx % 2 === 1);
+            nonHeroIdx += 1;
+          }
+        });
+      }
+
+      // Reorder quick-nav pills to match section order
+      const navInner = document.getElementById("quickNavInner");
+      if (navInner) {
+        const pills = Array.from(navInner.querySelectorAll(".nav-pill"));
+        const rankMap = new Map(order.map((id, i) => [id, i]));
+        pills.sort((a, b) => {
+          const ra = rankMap.has(a.dataset.sec) ? rankMap.get(a.dataset.sec) : 99;
+          const rb = rankMap.has(b.dataset.sec) ? rankMap.get(b.dataset.sec) : 99;
+          return ra - rb;
+        });
+        pills.forEach((p, idx) => {
+          p.classList.toggle("active", idx === 0);
+          navInner.appendChild(p);
+        });
+      }
+
+      // Update mode banner & match archive divider
+      const strip = document.getElementById("modeBannerStrip");
+      const badge = document.getElementById("modeBadgeText");
+      const note = document.getElementById("modeBannerNote");
+      const toggleBtn = document.getElementById("btnToggleDisplayMode");
+      const archiveBanner = document.getElementById("matchArchiveBanner");
+      if (strip && badge && note && toggleBtn) {
+        strip.hidden = false;
+        strip.classList.toggle("is-match-mode", !isClub);
+        badge.textContent = isClub ? "📰 日常动态优先" : "🔥 新比赛战报置顶";
+        note.textContent = isClub
+          ? meta.modeNote ||
+            "暂无新赛果，已将最新新闻、俱乐部动态、四线积分与历史经典集锦置顶，上一场战报已后置。"
+          : meta.modeNote ||
+            "检测到新比赛结束，本场比分、解说集锦与球员评分已自动置顶。";
+        toggleBtn.textContent = isClub
+          ? "切换到上一场战报优先"
+          : "切换到日常动态优先";
+        toggleBtn.onclick = () => {
+          window._rmManualMode = isClub ? "match" : "club";
+          applyDisplayMode(window._rmManualMode);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
+      if (archiveBanner) {
+        archiveBanner.hidden = !isClub;
+      }
+    }
+
+    const activeMode =
+      window._rmManualMode ||
+      (meta.displayMode === "club" ? "club" : "match");
+    applyDisplayMode(activeMode);
+
     // Setup WeChat Share Modal content
     const shareModal = document.getElementById("shareModal");
     const shareTextarea = document.getElementById("shareTextarea");
