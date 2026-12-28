@@ -753,12 +753,42 @@
       )
       .join("");
 
-    // 6. News (clickable cards & titles -> full article modal with extended content + source link)
+    // 6. News (vivid cover photos + involved player avatars + clickable full article modal)
+    const PERSON_VISUALS = [
+      { keywords: ["姆巴佩", "姆总"], name: "姆巴佩", img: "assets/images/mbappe.jpg" },
+      { keywords: ["贝林厄姆", "贝林"], name: "贝林厄姆", img: "assets/images/bellingham.jpg" },
+      { keywords: ["维尼修斯", "维尼"], name: "维尼修斯", img: "assets/images/vinicius.jpg" },
+      { keywords: ["居莱尔"], name: "居莱尔", img: "assets/images/guler.jpg" },
+      { keywords: ["巴尔韦德"], name: "巴尔韦德", img: "assets/images/valverde.jpg" },
+      { keywords: ["罗德里戈"], name: "罗德里戈", img: "assets/images/rodrygo.jpg" },
+      { keywords: ["库尔图瓦", "裤袜"], name: "库尔图瓦", img: "assets/images/courtois.jpg" },
+      { keywords: ["穆里尼奥", "穆帅"], name: "穆里尼奥", img: "assets/images/mourinho.jpg" },
+    ];
+
+    function resolveNewsVisuals(n) {
+      const text = `${n.title || ""} ${n.summary || ""}`;
+      const matched = PERSON_VISUALS.filter((p) =>
+        p.keywords.some((kw) => text.includes(kw))
+      );
+      const avatars =
+        Array.isArray(n.avatars) && n.avatars.length
+          ? n.avatars
+          : matched.slice(0, 3).map((p) => ({ name: p.name, src: p.img }));
+      const cover =
+        n.image ||
+        (avatars[0] ? avatars[0].src : null) ||
+        (text.includes("客场") || text.includes("外租")
+          ? "assets/images/riazor.jpg"
+          : "assets/images/bernabeu.jpg");
+      return { cover, avatars };
+    }
+
     const newsList = clubStatus.latestNews || [];
     function openNewsModal(n) {
       if (!n) return;
       const modal = document.getElementById("newsModal");
       if (!modal) return;
+      const { cover, avatars } = resolveNewsVisuals(n);
       document.getElementById("newsModalTag").textContent = n.tag || "皇马资讯详情";
       document.getElementById("newsModalTitle").textContent = n.title || "";
       document.getElementById("newsModalMeta").textContent =
@@ -776,6 +806,27 @@
 
       const bodyEl = document.getElementById("newsModalBody");
       bodyEl.innerHTML = `
+        <div class="news-modal-cover-wrap">
+          <img class="news-modal-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" onerror="this.src='${FALLBACK_SVG}'" />
+        </div>
+        ${
+          avatars.length
+            ? `
+          <div class="news-modal-avatars">
+            ${avatars
+              .map(
+                (av) => `
+              <span class="news-modal-avatar-chip">
+                <img src="${escapeHtml(av.src)}" alt="${escapeHtml(av.name)}" onerror="this.src='${FALLBACK_SVG}'" />
+                <span>${escapeHtml(av.name)}</span>
+              </span>
+            `
+              )
+              .join("")}
+          </div>
+        `
+            : ""
+        }
         <p class="news-detail-lead">${escapeHtml(n.summary || "")}</p>
         <div class="news-detail-paragraphs">
           ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
@@ -814,27 +865,54 @@
 
     const newsGridEl = document.getElementById("latestNewsGrid");
     newsGridEl.innerHTML = newsList
-      .map(
-        (n, idx) => `
+      .map((n, idx) => {
+        const { cover, avatars } = resolveNewsVisuals(n);
+        const avatarNames = avatars.map((a) => a.name).join(" · ");
+        return `
       <article class="news-card" data-news-idx="${idx}">
-        <div>
-          <div class="news-meta">
-            <span class="news-tag">${escapeHtml(n.tag)}</span>
-            <span class="news-date">${escapeHtml(n.date)}</span>
-            <span class="news-source">· ${escapeHtml(n.source)}</span>
+        <div class="news-cover-wrap">
+          <img class="news-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
+          <div class="news-cover-scrim"></div>
+          <div class="news-cover-top">
+            <span class="news-tag-float">${escapeHtml(n.tag)}</span>
+            <span class="news-date-float">${escapeHtml(n.date)}</span>
           </div>
-          <h3 class="news-title">
-            <button type="button" class="news-title-btn" data-news-idx="${idx}">${escapeHtml(n.title)}</button>
-          </h3>
-          <p class="news-summary">${escapeHtml(n.summary)}</p>
+          ${
+            avatars.length
+              ? `
+            <div class="news-avatars-bar">
+              <div class="news-avatar-stack">
+                ${avatars
+                  .map(
+                    (av) =>
+                      `<img class="news-avatar-img" src="${escapeHtml(av.src)}" alt="${escapeHtml(av.name)}" title="${escapeHtml(av.name)}" onerror="this.src='${FALLBACK_SVG}'" />`
+                  )
+                  .join("")}
+              </div>
+              <span class="news-avatar-names">${escapeHtml(avatarNames)}</span>
+            </div>
+          `
+              : ""
+          }
         </div>
-        <div class="news-card-footer">
-          <span class="news-read-more">阅读完整详情 &amp; 后续分析 →</span>
-          <span>${Array.isArray(n.detailParagraphs) ? n.detailParagraphs.length + "段详解" : "详情"}</span>
+        <div class="news-card-content">
+          <div>
+            <div class="news-meta">
+              <span class="news-source">来源：${escapeHtml(n.source)}</span>
+            </div>
+            <h3 class="news-title">
+              <button type="button" class="news-title-btn" data-news-idx="${idx}">${escapeHtml(n.title)}</button>
+            </h3>
+            <p class="news-summary">${escapeHtml(n.summary)}</p>
+          </div>
+          <div class="news-card-footer">
+            <span class="news-read-more">阅读完整详情 &amp; 后续分析 →</span>
+            <span>${Array.isArray(n.detailParagraphs) ? n.detailParagraphs.length + "段详解" : "详情"}</span>
+          </div>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join("");
 
     newsGridEl.querySelectorAll(".news-card").forEach((card) => {
