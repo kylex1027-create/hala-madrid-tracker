@@ -753,42 +753,54 @@
       )
       .join("");
 
-    // 6. News (vivid cover photos + involved player avatars + clickable full article modal)
-    const PERSON_VISUALS = [
-      { keywords: ["姆巴佩", "姆总"], name: "姆巴佩", img: "assets/images/mbappe.jpg" },
-      { keywords: ["贝林厄姆", "贝林"], name: "贝林厄姆", img: "assets/images/bellingham.jpg" },
-      { keywords: ["维尼修斯", "维尼"], name: "维尼修斯", img: "assets/images/vinicius.jpg" },
-      { keywords: ["居莱尔"], name: "居莱尔", img: "assets/images/guler.jpg" },
-      { keywords: ["巴尔韦德"], name: "巴尔韦德", img: "assets/images/valverde.jpg" },
-      { keywords: ["罗德里戈"], name: "罗德里戈", img: "assets/images/rodrygo.jpg" },
-      { keywords: ["库尔图瓦", "裤袜"], name: "库尔图瓦", img: "assets/images/courtois.jpg" },
-      { keywords: ["穆里尼奥", "穆帅"], name: "穆里尼奥", img: "assets/images/mourinho.jpg" },
+    // 6. News (public news photos + smart landscape scene fallback + clickable full article modal)
+    const NEWS_SCENE_POOL = [
+      "assets/images/news-club.jpg",
+      "assets/images/bernabeu.jpg",
+      "assets/images/news-action.jpg",
+      "assets/images/news-stadium-ext.jpg",
+      "assets/images/riazor.jpg",
     ];
+    const PORTRAIT_SET = new Set([
+      "assets/images/mbappe.jpg",
+      "assets/images/bellingham.jpg",
+      "assets/images/courtois.jpg",
+      "assets/images/guler.jpg",
+      "assets/images/vinicius.jpg",
+      "assets/images/valverde.jpg",
+      "assets/images/rodrygo.jpg",
+      "assets/images/mourinho.jpg",
+    ]);
 
-    function resolveNewsVisuals(n) {
-      const text = `${n.title || ""} ${n.summary || ""}`;
-      const matched = PERSON_VISUALS.filter((p) =>
-        p.keywords.some((kw) => text.includes(kw))
-      );
-      const avatars =
-        Array.isArray(n.avatars) && n.avatars.length
-          ? n.avatars
-          : matched.slice(0, 3).map((p) => ({ name: p.name, src: p.img }));
-      const cover =
-        n.image ||
-        (avatars[0] ? avatars[0].src : null) ||
-        (text.includes("客场") || text.includes("外租")
-          ? "assets/images/riazor.jpg"
-          : "assets/images/bernabeu.jpg");
-      return { cover, avatars };
+    function pickFallbackScene(n, idx) {
+      const text = `${n.tag || ""} ${n.title || ""} ${n.summary || ""}`;
+      if (/伯纳乌|球场|世界杯|球票|主场|容量/.test(text)) {
+        return idx % 2 === 0 ? "assets/images/news-stadium-ext.jpg" : "assets/images/bernabeu.jpg";
+      }
+      if (/德比|巴萨|赛程|欧冠|国王杯|竞争|核心|环球足球/.test(text)) {
+        return idx % 2 === 0 ? "assets/images/news-club.jpg" : "assets/images/news-action.jpg";
+      }
+      if (/客场|外租|伤|复出|训练|合练|冬歇/.test(text)) {
+        return idx % 2 === 0 ? "assets/images/riazor.jpg" : "assets/images/news-action.jpg";
+      }
+      return NEWS_SCENE_POOL[idx % NEWS_SCENE_POOL.length];
+    }
+
+    function resolveNewsCover(n, idx) {
+      const fallback = pickFallbackScene(n, idx);
+      const raw = (n.image || "").trim();
+      if (raw && !PORTRAIT_SET.has(raw)) {
+        return { cover: raw, fallback };
+      }
+      return { cover: fallback, fallback };
     }
 
     const newsList = clubStatus.latestNews || [];
-    function openNewsModal(n) {
+    function openNewsModal(n, idx) {
       if (!n) return;
       const modal = document.getElementById("newsModal");
       if (!modal) return;
-      const { cover, avatars } = resolveNewsVisuals(n);
+      const { cover, fallback } = resolveNewsCover(n, idx || 0);
       document.getElementById("newsModalTag").textContent = n.tag || "皇马资讯详情";
       document.getElementById("newsModalTitle").textContent = n.title || "";
       document.getElementById("newsModalMeta").textContent =
@@ -807,26 +819,8 @@
       const bodyEl = document.getElementById("newsModalBody");
       bodyEl.innerHTML = `
         <div class="news-modal-cover-wrap">
-          <img class="news-modal-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" onerror="this.src='${FALLBACK_SVG}'" />
+          <img class="news-modal-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(fallback)}'" />
         </div>
-        ${
-          avatars.length
-            ? `
-          <div class="news-modal-avatars">
-            ${avatars
-              .map(
-                (av) => `
-              <span class="news-modal-avatar-chip">
-                <img src="${escapeHtml(av.src)}" alt="${escapeHtml(av.name)}" onerror="this.src='${FALLBACK_SVG}'" />
-                <span>${escapeHtml(av.name)}</span>
-              </span>
-            `
-              )
-              .join("")}
-          </div>
-        `
-            : ""
-        }
         <p class="news-detail-lead">${escapeHtml(n.summary || "")}</p>
         <div class="news-detail-paragraphs">
           ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
@@ -866,34 +860,16 @@
     const newsGridEl = document.getElementById("latestNewsGrid");
     newsGridEl.innerHTML = newsList
       .map((n, idx) => {
-        const { cover, avatars } = resolveNewsVisuals(n);
-        const avatarNames = avatars.map((a) => a.name).join(" · ");
+        const { cover, fallback } = resolveNewsCover(n, idx);
         return `
       <article class="news-card" data-news-idx="${idx}">
         <div class="news-cover-wrap">
-          <img class="news-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
+          <img class="news-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(fallback)}'" />
           <div class="news-cover-scrim"></div>
           <div class="news-cover-top">
             <span class="news-tag-float">${escapeHtml(n.tag)}</span>
             <span class="news-date-float">${escapeHtml(n.date)}</span>
           </div>
-          ${
-            avatars.length
-              ? `
-            <div class="news-avatars-bar">
-              <div class="news-avatar-stack">
-                ${avatars
-                  .map(
-                    (av) =>
-                      `<img class="news-avatar-img" src="${escapeHtml(av.src)}" alt="${escapeHtml(av.name)}" title="${escapeHtml(av.name)}" onerror="this.src='${FALLBACK_SVG}'" />`
-                  )
-                  .join("")}
-              </div>
-              <span class="news-avatar-names">${escapeHtml(avatarNames)}</span>
-            </div>
-          `
-              : ""
-          }
         </div>
         <div class="news-card-content">
           <div>
@@ -918,7 +894,7 @@
     newsGridEl.querySelectorAll(".news-card").forEach((card) => {
       card.addEventListener("click", () => {
         const idx = Number(card.getAttribute("data-news-idx"));
-        openNewsModal(newsList[idx]);
+        openNewsModal(newsList[idx], idx);
       });
     });
 

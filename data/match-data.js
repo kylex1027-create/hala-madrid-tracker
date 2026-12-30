@@ -903,21 +903,7 @@ window.HALA_MADRID_DATA = {
         "summary": "短暂的圣诞假期正式画上句号，皇马一线队将于当地时间 12 月 30 日 17:00 在巴尔德贝巴斯基地恢复闭门合练。穆里尼奥教练组将对全员进行严格的归队称重与体能检测，全面开启 1 月 3 日新年首战赫塔费的备战。",
         "source": "Real Madrid Official / beIN SPORTS",
         "sourceUrl": "https://www.realmadrid.com/en-US/news/football/first-team",
-        "image": "assets/images/mourinho.jpg",
-        "avatars": [
-          {
-            "name": "穆里尼奥",
-            "src": "assets/images/mourinho.jpg"
-          },
-          {
-            "name": "姆巴佩",
-            "src": "assets/images/mbappe.jpg"
-          },
-          {
-            "name": "贝林厄姆",
-            "src": "assets/images/bellingham.jpg"
-          }
-        ],
+        "image": "assets/images/riazor.jpg",
         "detailParagraphs": [
           "随着新年脚步临近，皇家马德里一线队将于马德里时间 12 月 30 日下午 17:00（北京时间 12 月 31 日凌晨 00:00）重返巴尔德贝巴斯训练基地，正式结束一周的圣诞冬歇期并投入闭门合练，全力备战 1 月 3 日主场迎战赫塔费的 2027 年首场正式比赛。",
           "据西媒披露，向来治军严谨的主帅何塞·穆里尼奥为本次收假设置了严格的身体状态考核：全队归队后将第一时间接受体重、体脂率与体能指标检测，核查球员在假期是否严格执行了教练组布置的个人恢复方案。",
@@ -936,21 +922,7 @@ window.HALA_MADRID_DATA = {
         "summary": "随着扬·迪奥曼德状态火热占据左路首发，维尼修斯冬窗已排除离队但明夏前景引发热议；穆里尼奥公开盛赞维尼并盼其留队，而俱乐部对姆巴佩的未来态度则是「100%非卖品」。",
         "source": "ESPN Brasil / Goal / LiveScore",
         "sourceUrl": "https://www.goal.com/en/news",
-        "image": "assets/images/vinicius.jpg",
-        "avatars": [
-          {
-            "name": "维尼修斯",
-            "src": "assets/images/vinicius.jpg"
-          },
-          {
-            "name": "姆巴佩",
-            "src": "assets/images/mbappe.jpg"
-          },
-          {
-            "name": "穆里尼奥",
-            "src": "assets/images/mourinho.jpg"
-          }
-        ],
+        "image": "assets/images/news-club.jpg",
         "detailParagraphs": [
           "临近 1 月转会窗开启，皇马锋线的内部竞争与未来规划成为欧洲足坛焦点。近期由于夏窗新援扬·迪奥曼德凭借爆发式表现稳坐左路主力，加上此前在伯纳乌偶遇部分球迷嘘声，替补顺位下滑的维尼修斯被 ESPN 巴西等媒体曝出心情略显沮丧。",
           "报道指出，维尼修斯方面已明确排除 1 月冬窗离队的可能，但皇马高层不排除在 2027 年夏天倾听重磅报价，阿森纳与曼联等英超豪门以及沙特联赛正密切关注动向。不过穆里尼奥本人已公开表达留人意愿，强调「维尼修斯是一位梦幻般的球员，我非常希望留住他」，并解释排兵布阵纯粹源于迪奥曼德当下的火热状态。",
@@ -969,17 +941,7 @@ window.HALA_MADRID_DATA = {
         "summary": "本赛季率皇马保持西甲最少丢球纪录（18轮仅失14球）的库尔图瓦近日接受专访，坦言虽已34岁但竞技状态仍在巅峰，希望在最高水准舞台再踢4到5年。",
         "source": "El Botola / The Real Champs",
         "sourceUrl": "https://www.realmadrid.com/en-US/football/first-team/players/thibaut-courtois",
-        "image": "assets/images/courtois.jpg",
-        "avatars": [
-          {
-            "name": "库尔图瓦",
-            "src": "assets/images/courtois.jpg"
-          },
-          {
-            "name": "穆里尼奥",
-            "src": "assets/images/mourinho.jpg"
-          }
-        ],
+        "image": "https://publish.realmadrid.com/content/dam/common/statics/public-content/internet/web/rm-spa-web/images/meta/twitter-image.png",
         "detailParagraphs": [
           "在客场 3-0 完胜拉科鲁尼亚的年度收官战中单场献出 7 次关键扑救封神后，皇马一号门将蒂博·库尔图瓦在跨年专访中谈及了自己的职业生涯规划，给所有担心其年龄问题的皇马球迷吃下定心丸。",
           "年满 34 岁的比利时门神坦言，从自然规律来说退役确实会慢慢进入远景视野，但自己目前的身体反馈与比赛专注度依然处在顶级水准，因此明确表示「有信心在最高水平继续踢 4 到 5 年」。",
@@ -997,17 +959,7 @@ window.HALA_MADRID_DATA = {
         "summary": "今年 3 月恰是在对阵赫塔费时遭遇十字韧带重伤的罗德里戈，假期坚持单练状态出色，已进入 1 月 3 日复出名单讨论；赫伊森恢复顺利，阿森西奥草地重启训练。",
         "source": "AS / Madrid Universal / Goal",
         "sourceUrl": "https://www.goal.com/en/lists/real-madrid-injury-list-expected-return-dates",
-        "image": "assets/images/rodrygo.jpg",
-        "avatars": [
-          {
-            "name": "罗德里戈",
-            "src": "assets/images/rodrygo.jpg"
-          },
-          {
-            "name": "巴尔韦德",
-            "src": "assets/images/valverde.jpg"
-          }
-        ],
+        "image": "assets/images/news-action.jpg",
         "detailParagraphs": [
           "经历了近 11 个月的艰苦康复，巴西前锋罗德里戈终于站到了重返赛场的门槛前。今年 3 月 2 日正是在对阵赫塔费一役遭遇右膝前十字韧带与半月板重伤的他，整个圣诞假期留守基地坚持有球与体能加练。",
           "西媒指出，罗德里戈入选 1 月 3 日主场迎战赫塔费的大名单呼声极高，但穆里尼奥教练组与皇马医疗团队态度十分谨慎，坚持「绝不冒进催促复出」，将结合未来三天高强度对抗合练的关节反应做最终拍板。",
@@ -1026,17 +978,7 @@ window.HALA_MADRID_DATA = {
         "summary": "罗马诺证实贝林厄姆已完全同意续约至 2033 年；队长巴尔韦德此前续约至 2031 年并凭 12 月零黄牌铁人表现荣膺队内月度最佳，卡马文加也在穆帅麾下重拾稳定输出。",
         "source": "Fabrizio Romano / Real Madrid Official / Goal",
         "sourceUrl": "https://www.realmadrid.com/en-US/news/football/first-team",
-        "image": "assets/images/bellingham.jpg",
-        "avatars": [
-          {
-            "name": "贝林厄姆",
-            "src": "assets/images/bellingham.jpg"
-          },
-          {
-            "name": "巴尔韦德",
-            "src": "assets/images/valverde.jpg"
-          }
-        ],
+        "image": "assets/images/bernabeu.jpg",
         "detailParagraphs": [
           "2026 年岁末，皇马在核心框架的长期锁定上接连传出重磅利好。名记法布里齐奥·罗马诺（Fabrizio Romano）证实，俱乐部已与 23 岁的中场灵魂朱德·贝林厄姆就续约至 2033 年达成全面协议，新合同含金球奖激励条款，薪资待遇与姆巴佩、维尼修斯处于同一第一顶薪梯队。",
           "与此同时，此前在 12 月初正式续约至 2031 年的副队长费德里科·巴尔韦德同样交出统治级表现。本赛季在穆里尼奥手下客串右后卫的他不仅在西甲和欧冠赛场保持「零黄牌」的极高防守纪律性，还凭借整个 12 月的全能发挥当选皇马 12 月最佳球员。",
@@ -1055,17 +997,7 @@ window.HALA_MADRID_DATA = {
         "summary": "第 17 届环球足球奖暨 2025/26 赛季西甲官方颁奖礼在迪拜圆满落幕。姆巴佩从C罗手中接过「年度最佳男足球员」奖杯并包揽最佳前锋与西甲金靴，居莱尔一举斩获「马拉多纳奖」与「西甲最佳进球」。",
         "source": "Globe Soccer / Real Madrid Official",
         "sourceUrl": "https://www.globesoccer.com/winners/",
-        "image": "assets/images/mbappe.jpg",
-        "avatars": [
-          {
-            "name": "姆巴佩",
-            "src": "assets/images/mbappe.jpg"
-          },
-          {
-            "name": "居莱尔",
-            "src": "assets/images/guler.jpg"
-          }
-        ],
+        "image": "assets/images/news-stadium-ext.jpg",
         "detailParagraphs": [
           "当地时间 12 月 28 日晚，第 17 届环球足球奖（Globe Soccer Awards）及同期举办的 2025/26 赛季西甲官方颁奖盛典在迪拜棕榈岛亚特兰蒂斯酒店盛大举行，皇家马德里成为当晚最耀眼的赢家之一。",
           "皇马头号巨星基利安·姆巴佩独揽三项重磅大奖：他不仅从传奇偶像克里斯蒂亚诺·罗纳尔多手中接过「2026 年度最佳男足球员」奖杯，还一并获评环球足球奖「最佳前锋」以及 2025/26 赛季「西甲最佳射手（皮奇奇奖）」。",
@@ -1085,12 +1017,6 @@ window.HALA_MADRID_DATA = {
         "source": "AS / Real Madrid Official",
         "sourceUrl": "https://www.realmadrid.com/en-US/basketball/first-team",
         "image": "assets/images/bernabeu.jpg",
-        "avatars": [
-          {
-            "name": "皇家马德里",
-            "src": "assets/images/real-madrid-crest.png"
-          }
-        ],
         "detailParagraphs": [
           "场外基建与皇马大家庭动态同样引人关注。根据 12 月公开的 FIFA 2030 年世界杯技术评估报告，完成现代化翻新后的圣地亚哥·伯纳乌球场官方核定容量为 78,297 人，距离国际足联举办世界杯决赛所需的最低 80,000 席硬性标准还差 1,703 个座位，伯纳乌能否承接决赛以及改造扩座方案仍在西班牙足协与俱乐部之间激烈讨论。",
           "篮球赛场方面，继 12 月 27 日客场 107-89 狂胜巴塞罗那豪取西篮甲 14 战全胜后，皇马男篮于 12 月 29 日晚回到主场 Movistar Arena 迎来 2026 年度最后一战——欧篮联常规赛第 20 轮对阵迪拜男篮。",
@@ -1110,16 +1036,6 @@ window.HALA_MADRID_DATA = {
         "source": "Real Madrid Official / Madrid Universal",
         "sourceUrl": "https://www.realmadrid.com/zh-CN/football/games/champions-league",
         "image": "assets/images/bernabeu.jpg",
-        "avatars": [
-          {
-            "name": "居莱尔",
-            "src": "assets/images/guler.jpg"
-          },
-          {
-            "name": "巴尔韦德",
-            "src": "assets/images/valverde.jpg"
-          }
-        ],
         "detailParagraphs": [
           "跨入 2027 年后，皇家马德里将立刻开启密集的冲刺周期：从 1 月 3 日主场迎战由老队长卡瓦哈尔领衔的赫塔费起，白衣军团将在 28 天内连续应付 8 场西甲、国王杯淘汰赛以及欧冠联赛阶段收官战。",
           "其中 1 月初国王杯 1/8 决赛抽中巴塞罗那本地球队 CE 欧罗巴（CE Europa），皇马将做客诺乌萨尔德尼亚球场应对客场氛围与特殊场地条件；随后 1 月 19/20 日回到伯纳乌迎战奥地利林茨（LASK），并在 1 月底客战顿涅茨克矿工，向欧冠联赛阶段全胜冲刺。",

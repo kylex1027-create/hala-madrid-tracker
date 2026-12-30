@@ -69,6 +69,9 @@ WHITELIST_PATHS = [
     "assets/images/mourinho.jpg",
     "assets/images/bernabeu.jpg",
     "assets/images/riazor.jpg",
+    "assets/images/news-action.jpg",
+    "assets/images/news-club.jpg",
+    "assets/images/news-stadium-ext.jpg",
 ]
 
 
