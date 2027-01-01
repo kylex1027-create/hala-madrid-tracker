@@ -753,14 +753,7 @@
       )
       .join("");
 
-    // 6. News (public news photos + smart landscape scene fallback + clickable full article modal)
-    const NEWS_SCENE_POOL = [
-      "assets/images/news-club.jpg",
-      "assets/images/bernabeu.jpg",
-      "assets/images/news-action.jpg",
-      "assets/images/news-stadium-ext.jpg",
-      "assets/images/riazor.jpg",
-    ];
+    // 6. News (strictly content-matched public news photos; never force unrelated fallback images)
     const PORTRAIT_SET = new Set([
       "assets/images/mbappe.jpg",
       "assets/images/bellingham.jpg",
@@ -772,35 +765,20 @@
       "assets/images/mourinho.jpg",
     ]);
 
-    function pickFallbackScene(n, idx) {
-      const text = `${n.tag || ""} ${n.title || ""} ${n.summary || ""}`;
-      if (/伯纳乌|球场|世界杯|球票|主场|容量/.test(text)) {
-        return idx % 2 === 0 ? "assets/images/news-stadium-ext.jpg" : "assets/images/bernabeu.jpg";
-      }
-      if (/德比|巴萨|赛程|欧冠|国王杯|竞争|核心|环球足球/.test(text)) {
-        return idx % 2 === 0 ? "assets/images/news-club.jpg" : "assets/images/news-action.jpg";
-      }
-      if (/客场|外租|伤|复出|训练|合练|冬歇/.test(text)) {
-        return idx % 2 === 0 ? "assets/images/riazor.jpg" : "assets/images/news-action.jpg";
-      }
-      return NEWS_SCENE_POOL[idx % NEWS_SCENE_POOL.length];
-    }
-
-    function resolveNewsCover(n, idx) {
-      const fallback = pickFallbackScene(n, idx);
+    function resolveNewsCover(n) {
       const raw = (n.image || "").trim();
       if (raw && !PORTRAIT_SET.has(raw)) {
-        return { cover: raw, fallback };
+        return raw;
       }
-      return { cover: fallback, fallback };
+      return "";
     }
 
     const newsList = clubStatus.latestNews || [];
-    function openNewsModal(n, idx) {
+    function openNewsModal(n) {
       if (!n) return;
       const modal = document.getElementById("newsModal");
       if (!modal) return;
-      const { cover, fallback } = resolveNewsCover(n, idx || 0);
+      const cover = resolveNewsCover(n);
       document.getElementById("newsModalTag").textContent = n.tag || "皇马资讯详情";
       document.getElementById("newsModalTitle").textContent = n.title || "";
       document.getElementById("newsModalMeta").textContent =
@@ -818,9 +796,15 @@
 
       const bodyEl = document.getElementById("newsModalBody");
       bodyEl.innerHTML = `
-        <div class="news-modal-cover-wrap">
-          <img class="news-modal-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(fallback)}'" />
-        </div>
+        ${
+          cover
+            ? `
+          <div class="news-modal-cover-wrap">
+            <img class="news-modal-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" referrerpolicy="no-referrer" onerror="this.closest('.news-modal-cover-wrap').remove()" />
+          </div>
+        `
+            : ""
+        }
         <p class="news-detail-lead">${escapeHtml(n.summary || "")}</p>
         <div class="news-detail-paragraphs">
           ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
@@ -860,21 +844,28 @@
     const newsGridEl = document.getElementById("latestNewsGrid");
     newsGridEl.innerHTML = newsList
       .map((n, idx) => {
-        const { cover, fallback } = resolveNewsCover(n, idx);
+        const cover = resolveNewsCover(n);
         return `
       <article class="news-card" data-news-idx="${idx}">
-        <div class="news-cover-wrap">
-          <img class="news-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(fallback)}'" />
-          <div class="news-cover-scrim"></div>
-          <div class="news-cover-top">
-            <span class="news-tag-float">${escapeHtml(n.tag)}</span>
-            <span class="news-date-float">${escapeHtml(n.date)}</span>
+        ${
+          cover
+            ? `
+          <div class="news-cover-wrap">
+            <img class="news-cover-img" src="${escapeHtml(cover)}" alt="${escapeHtml(n.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.news-cover-wrap').remove()" />
+            <div class="news-cover-scrim"></div>
+            <div class="news-cover-top">
+              <span class="news-tag-float">${escapeHtml(n.tag)}</span>
+              <span class="news-date-float">${escapeHtml(n.date)}</span>
+            </div>
           </div>
-        </div>
+        `
+            : ""
+        }
         <div class="news-card-content">
           <div>
             <div class="news-meta">
-              <span class="news-source">来源：${escapeHtml(n.source)}</span>
+              ${cover ? "" : `<span class="news-tag">${escapeHtml(n.tag)}</span><span class="news-date">${escapeHtml(n.date)}</span>`}
+              <span class="news-source">${cover ? "来源：" : "· "}${escapeHtml(n.source)}</span>
             </div>
             <h3 class="news-title">
               <button type="button" class="news-title-btn" data-news-idx="${idx}">${escapeHtml(n.title)}</button>
@@ -894,7 +885,7 @@
     newsGridEl.querySelectorAll(".news-card").forEach((card) => {
       card.addEventListener("click", () => {
         const idx = Number(card.getAttribute("data-news-idx"));
-        openNewsModal(newsList[idx], idx);
+        openNewsModal(newsList[idx]);
       });
     });
 

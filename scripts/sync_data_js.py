@@ -75,40 +75,30 @@ def extract_public_news_image(url: str) -> str | None:
     return None
 
 
-def pick_smart_scene(news_item: dict, idx: int, used: set[str]) -> str:
-    text = f"{news_item.get('tag', '')} {news_item.get('title', '')} {news_item.get('summary', '')}"
-    if any(k in text for k in ("伯纳乌", "球场", "世界杯", "球票", "主场", "容量")):
-        preferred = ["assets/images/news-stadium-ext.jpg", "assets/images/bernabeu.jpg"]
-    elif any(k in text for k in ("德比", "巴萨", "赛程", "欧冠", "国王杯", "竞争", "核心", "环球足球")):
-        preferred = ["assets/images/news-club.jpg", "assets/images/news-action.jpg"]
-    elif any(k in text for k in ("客场", "外租", "伤", "复出", "训练", "合练", "冬歇")):
-        preferred = ["assets/images/riazor.jpg", "assets/images/news-action.jpg"]
-    else:
-        preferred = ["assets/images/bernabeu.jpg", "assets/images/news-club.jpg"]
-
-    for cand in preferred + SCENE_POOL:
-        if cand not in used:
-            used.add(cand)
-            return cand
-    return SCENE_POOL[idx % len(SCENE_POOL)]
+def pick_strict_matched_scene(news_item: dict) -> str:
+    """Only returns a local photo when the article is strictly about Bernabéu stadium/home tickets."""
+    title = news_item.get("title", "")
+    if any(k in title for k in ("伯纳乌", "球场", "世界杯决赛", "主场门票", "门票开售")):
+        return "assets/images/news-stadium-ext.jpg" if "容量" in title or "外" in title else "assets/images/bernabeu.jpg"
+    return ""
 
 
 def enrich_news_images(data: dict) -> None:
     news_list = data.get("clubStatus", {}).get("latestNews", [])
-    used_scenes: set[str] = set()
-    for idx, item in enumerate(news_list):
+    for item in news_list:
         item.pop("avatars", None)
         cur_img = (item.get("image") or "").strip()
         if cur_img.startswith("http") and not any(g in cur_img.lower() for g in GENERIC_OG_PATTERNS):
             continue
-        if not cur_img or cur_img in PORTRAIT_FILES:
-            og_img = extract_public_news_image(item.get("sourceUrl", ""))
-            if og_img:
-                item["image"] = og_img
-            else:
-                item["image"] = pick_smart_scene(item, idx, used_scenes)
-        elif cur_img in SCENE_POOL:
-            used_scenes.add(cur_img)
+        if cur_img in ("assets/images/bernabeu.jpg", "assets/images/news-stadium-ext.jpg") and any(
+            k in item.get("title", "") for k in ("伯纳乌", "球场", "门票", "主场", "赛程")
+        ):
+            continue
+        og_img = extract_public_news_image(item.get("sourceUrl", ""))
+        if og_img:
+            item["image"] = og_img
+        else:
+            item["image"] = pick_strict_matched_scene(item)
 
 # 已核实的博主主页（来源：抖音公开主页）
 KNOWN_PROFILES = {
