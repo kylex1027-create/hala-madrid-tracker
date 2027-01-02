@@ -889,6 +889,103 @@
       });
     });
 
+    // 6.5 Tactical Takes & Multi-Platform Commentary (抖音 / YouTube / 小红书 / Instagram)
+    const takesList = clubStatus.tacticalTakes || [];
+    const takesGrid = document.getElementById("tacticalTakesGrid");
+    const platformBar = document.getElementById("tacticalPlatformBar");
+
+    function platformStyle(plat) {
+      if (plat === "YouTube") return { cls: "plat-youtube", btnCls: "btn-plat-yt", btnLabel: "▶ 去 YouTube 观看 ↗" };
+      if (plat === "小红书") return { cls: "plat-xhs", btnCls: "btn-xhs", btnLabel: "📕 去小红书看原文 ↗" };
+      if (plat === "Instagram") return { cls: "plat-instagram", btnCls: "btn-plat-ig", btnLabel: "📸 去 Instagram 观看 ↗" };
+      return { cls: "plat-douyin", btnCls: "btn-douyin", btnLabel: "🎵 去抖音观看 ↗" };
+    }
+
+    function renderTacticalTakes(filterPlat) {
+      if (!takesGrid) return;
+      const filtered =
+        filterPlat && filterPlat !== "all"
+          ? takesList.filter((t) => t.platform === filterPlat)
+          : takesList;
+      if (!filtered.length) {
+        takesGrid.innerHTML = `<p class="panel-subnote">该平台暂未收录点评，点击「全部平台」查看全部高赞锐评。</p>`;
+        return;
+      }
+      takesGrid.innerHTML = filtered
+        .map((t) => {
+          const origIdx = takesList.indexOf(t);
+          const ps = platformStyle(t.platform);
+          return `
+          <article class="tactical-card ${t.isFeatured ? "is-featured" : ""}">
+            <div>
+              <div class="tactical-top">
+                <div class="tactical-platform-wrap">
+                  <span class="platform-badge ${ps.cls}">${escapeHtml(t.platform || "抖音")}</span>
+                  <span class="tactical-creator">${escapeHtml(t.creator || "")}</span>
+                </div>
+                <span class="tactical-topic">${escapeHtml(t.topic || "战术点评")}</span>
+              </div>
+              <h3 class="tactical-title">
+                <button type="button" class="news-title-btn" data-take-idx="${origIdx}">${escapeHtml(t.title)}</button>
+              </h3>
+              ${t.quote ? `<blockquote class="tactical-quote">“${escapeHtml(t.quote)}”</blockquote>` : ""}
+              <p class="tactical-summary">${escapeHtml(t.summary || "")}</p>
+            </div>
+            <div class="tactical-actions">
+              ${
+                t.url
+                  ? `<a class="${ps.btnCls}" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer">${ps.btnLabel}</a>`
+                  : ""
+              }
+              <button type="button" class="btn-read-take" data-take-idx="${origIdx}">📖 展开观点精读</button>
+              ${
+                t.copyText
+                  ? `<button type="button" class="btn-copy-kw" data-kw="${escapeHtml(t.copyText)}">📋 复制口令/搜索词</button>`
+                  : ""
+              }
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+
+      takesGrid.querySelectorAll("[data-take-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const t = takesList[Number(el.getAttribute("data-take-idx"))];
+          if (!t) return;
+          openNewsModal({
+            tag: `${t.platform || "多平台"} · ${t.topic || "战术锐评"}`,
+            title: t.title,
+            date: t.date || "精选点评",
+            source: `${t.platform || ""} · ${t.creator || ""}`,
+            summary: t.summary,
+            detailParagraphs: t.detailParagraphs,
+            keyPoints: t.keyPoints,
+            sourceUrl: t.url,
+            image: "",
+          });
+        });
+      });
+
+      takesGrid.querySelectorAll(".btn-copy-kw").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kw = btn.getAttribute("data-kw") || "";
+          copyText(kw, "已复制口令/搜索词，打开对应 App 即可直接观看！");
+        });
+      });
+    }
+
+    renderTacticalTakes("all");
+    if (platformBar) {
+      platformBar.querySelectorAll(".platform-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          platformBar.querySelectorAll(".platform-tab").forEach((x) => x.classList.remove("active"));
+          tab.classList.add("active");
+          renderTacticalTakes(tab.getAttribute("data-platform"));
+        });
+      });
+    }
+
     // 7. Classic Videos Archive
     const classicGrid = document.getElementById("classicVideosGrid");
     if (classicGrid) {
@@ -938,6 +1035,7 @@
     // 8. Dynamic Homepage Ordering (match-first vs club-first)
     const CLUB_ORDER = [
       "latest-news",
+      "tactical-takes",
       "club-status",
       "competitions-overview",
       "classic-videos",
@@ -951,6 +1049,7 @@
       "highlights",
       "ratings-lineup",
       "photos-stats",
+      "tactical-takes",
       "competitions-overview",
       "club-status",
       "latest-news",
